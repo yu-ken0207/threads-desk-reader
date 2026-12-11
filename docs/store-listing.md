@@ -110,15 +110,18 @@ creditworthiness or lending).
 - Notes for certification: "Works on threads.com only. A test account is not required to see the mail
   view: the home feed works signed out. Liking and replying need a signed-in Threads account."
 
-## Images still to make
+## Images
 
-| Asset | Size | Status |
+Made by `npm run media:store -- zh` and `-- en` from the demo page in `tools/showcase`, which uses
+made-up posts only, never real Threads users. The demo clock is set to 4:30 PM so the times look like
+a working day.
+
+| Asset | Size | File |
 |---|---|---|
 | Store icon | 128 × 128 | `icons/icon128.png` |
-| Screenshots (1 to 5) | 1280 × 800 | To do: the README screenshots are 1280 × 720 |
-| Small promo tile (Chrome, required) | 440 × 280 | To do |
-| Marquee promo tile (Chrome, optional) | 1400 × 560 | Optional |
-| Store logo (Edge) | 300 × 300 | To do: from the icon |
+| Screenshots | 1280 × 800 | `docs/store/<lang>/1-inbox.png`, `2-boss-key.png`, `3-reply.png`, `4-attachment.png`, `5-dark.png` |
+| Small promo tile (Chrome) | 440 × 280 | `docs/store/<lang>/promo-small.png` |
+| Store logo (Edge) | 300 × 300 | `docs/store/logo-300.png` |
+| Marquee promo tile (Chrome, optional) | 1400 × 560 | Not made |
 
-Screenshots must not show real Threads users or posts: make them from the demo page in
-`tools/showcase`, which uses made-up posts.
+Upload the `zh` set for the Chinese (Traditional) listing and the `en` set for English.

@@ -7,7 +7,8 @@
   "scripts": {
     "test": "vitest run",
     "media:demo": "node tools/showcase/record.mjs",
-    "media:install": "node tools/showcase/install-shots.mjs"
+    "media:install": "node tools/showcase/install-shots.mjs",
+    "media:store": "node tools/showcase/store-images.mjs"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",

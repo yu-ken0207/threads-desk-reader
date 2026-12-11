@@ -8,7 +8,7 @@
 <video id="clip" src="media/beach.mp4" muted loop playsinline preload="auto" style="position:fixed;left:-9999px;width:16px;height:9px"></video>
 <script type="module">
 // Demo of Desk Reader with made-up mail: the extension's own view and video viewer, driven by a small
-// stand-in for the controller (no Threads page behind it). ?lang=en|zh, #dark for the dark theme.
+// stand-in for the controller (no Threads page behind it). ?lang=en|zh, ?at=HH:MM, #dark for the dark theme.
 const q = new URLSearchParams(location.search);
 const lang = q.get('lang') === 'en' ? 'en' : 'zh';
 const locale = lang === 'en' ? 'en-US' : 'zh-TW';
@@ -29,7 +29,9 @@ css.rel = 'stylesheet';
 css.href = '../../src/content/view.css';
 await new Promise(r => { css.onload = r; css.onerror = r; root.append(css); });
 
-const now = Math.floor(Date.now() / 1000);
+// ?at=16:30 pins "now" to that time today, so pictures do not depend on when they are made.
+const at = /^(\d{1,2}):(\d{2})$/.exec(q.get('at') || '');
+const now = Math.floor((at ? new Date().setHours(Number(at[1]), Number(at[2]), 0, 0) : Date.now()) / 1000);
 const H = 3600, D = 86400;
 const L = (zh, en) => (lang === 'en' ? en : zh);
 const img = n => `media/${n}.jpg`;
@@ -94,7 +96,7 @@ under.pause = () => { clip.pause(); under.style.display = 'none'; };
 
 // The boss key (`): the same dull work mails the extension shows.
 const boss = { on: false, id: 'boss0', read: new Set(['boss0']) };
-const bossList = () => bossMails(lang).map(m => ({ ...m, unread: m.unread && !boss.read.has(m.id) })).sort((a, b) => b.time - a.time);
+const bossList = () => bossMails(lang, now * 1000).map(m => ({ ...m, unread: m.unread && !boss.read.has(m.id) })).sort((a, b) => b.time - a.time);
 
 function render() {
   if (boss.on) {
