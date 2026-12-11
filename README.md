@@ -206,6 +206,8 @@ npm install
 npm test
 ```
 
+`npm run pack` builds the zips from the last commit into `dist/`: `threads-desk-reader.zip` for Releases and `desk-reader-store-<version>.zip` for the Chrome and Edge stores.
+
 The demo video and screenshots in this README are made by the scripts in [tools/showcase](tools/showcase/README.md), so they can be redone when the look changes.
 
 ## License

@@ -199,12 +199,14 @@ Desk Reader 是個人的獨立專案，跟 Meta、Threads 沒有任何關係，�
 
 ## 開發
 
-純 JavaScript 模組，不用打包。測試用 Vitest 和 jsdom：
+純 JavaScript 模組，不需要編譯。測試用 Vitest 和 jsdom：
 
 ```
 npm install
 npm test
 ```
+
+`npm run pack` 會用最後一個 commit 在 `dist/` 產生兩個 zip：`threads-desk-reader.zip` 給 Releases，`desk-reader-store-<版本>.zip` 給 Chrome 和 Edge 商店。
 
 README 裡的示範影片和截圖都是用 [tools/showcase](tools/showcase/README.md) 的腳本產生的，畫面改了可以重錄。
 

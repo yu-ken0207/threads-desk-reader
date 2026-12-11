@@ -3,6 +3,12 @@
 Text and answers for the Chrome Web Store and Microsoft Edge Add-ons forms, kept here so every
 submission says the same thing. Chinese (Traditional) is the main listing; English is the second.
 
+## Package
+
+Upload `dist/desk-reader-store-<version>.zip` from `npm run pack`: manifest.json sits at the top of
+that zip, as both stores require. The Releases zip keeps everything in one folder for people who
+install by hand.
+
 ## Name and summary
 
 | Field | Chinese (Traditional) | English |
