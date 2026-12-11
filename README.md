@@ -52,9 +52,10 @@ Threads still runs underneath. Desk Reader just puts it in a suit, scrolls the p
 | ![Photo attachment](docs/en/photo.png) | **Photo attachments**<br>Mail with photos gets a paperclip. Photos are named like image1.jpg, which sounds just like a chart in a report. Click to open one in place, click again to put it away. Faster than switching windows. |
 | ![Video attachment](docs/en/video.png) | **Video attachments**<br>Videos are named video1.mp4 and play in a small window, muted to start (this matters). ✕ or Esc closes it instantly. One attachment at a time. |
 | ![Reply](docs/en/reply.png) | **Reply and like**<br>Reply at the top right answers the post; the small arrow beside each reply answers that reply. Typing looks exactly like answering email, so nobody will wonder. The flag is a like: click again to take it back. |
+| ![Boss key](docs/en/boss.png) | **Boss key**<br>Someone coming? Press <kbd>`</kbd>, the key under Esc, and the screen turns into a meeting notice from the Admin Office. Videos stop too. Press it again once they are gone and you are back where you were, half-written reply included. |
 | ![Dark mode](docs/en/dark.png) | **Dark mode**<br>Easy on the eyes when you're working late. Follows your computer's setting. The button at the top right switches between system, light and dark. |
 
-Also: show only unread mail, move through the list with ↑ ↓ (or j, k), and the unread count in the tab title.
+Also: show only unread mail, move through the list with ↑ ↓ (or j, k), and the unread count in the tab title. In the list, senders read like names (`coffee.lab` becomes Coffee Lab), the subject is just the first sentence, and emoji are left out, so from across the room every row looks like work mail.
 
 ## Install, step by step
 
@@ -122,6 +123,11 @@ Open https://www.threads.com/ and sign in (if it's already open, press F5 to rel
 - Bold blue mail is unread. The **Unread** tab at the top shows only those.
 - Scroll to the bottom of the list to load more posts.
 - ↑ ↓ (or j, k) move to the previous or next mail.
+
+**Boss key**
+- Press <kbd>`</kbd> (under Esc, left of 1) and the screen shows a few fake work mails. Press it again to come back.
+- Open photos and videos close with it, and videos stop playing.
+- While you are typing a reply, the key types a character instead. Click outside the reply box first.
 
 **Photos and videos**
 - A paperclip means the mail has attachments. Click `image1.jpg` to open a photo, `video1.mp4` to play a video.

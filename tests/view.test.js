@@ -36,3 +36,19 @@ describe('reading pane', () => {
     expect([...root.querySelectorAll('.card.on .card-name')].map(c => c.textContent)).toEqual(['image2.jpg']);
   });
 });
+
+describe('list', () => {
+  it('shows no emoji; the reading pane keeps them', () => {
+    const root = document.createElement('div');
+    createView(root, handlers).render(model(mail({ subject: '好喝 ☕️', preview: '推薦 👍' , body: '好喝 ☕️\n推薦 👍' })));
+    expect(root.querySelector('.row .subject').textContent).toBe('好喝');
+    expect(root.querySelector('.row .preview').textContent).toBe('推薦');
+    expect(root.querySelector('.reader .body').textContent).toContain('☕️');
+  });
+  it('a mail without a handle shows no address', () => {
+    const root = document.createElement('div');
+    createView(root, handlers).render(model(mail({ from: '行政部', handle: '', postId: null })));
+    expect(root.querySelector('.r-from').textContent).toBe('行政部');
+    expect(root.querySelector('.reader .avatar').textContent).toBe('行政');
+  });
+});

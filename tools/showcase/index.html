@@ -16,7 +16,8 @@ const msgs = await (await fetch(`../../_locales/${lang === 'en' ? 'en' : 'zh_TW'
 const t = (k, ...s) => { let m = msgs[k]?.message ?? k; s.forEach((v, i) => { m = m.split('$' + (i + 1)).join(v); }); return m; };
 const { createView } = await import('../../src/content/view.js');
 const { createVideoViewer } = await import('../../src/content/video-viewer.js');
-const { splitText } = await import('../../src/content/mail.js');
+const { splitText, senderName } = await import('../../src/content/mail.js');
+const { bossMails } = await import('../../src/content/boss.js');
 
 const host = document.createElement('div');
 host.style.cssText = 'position:fixed;inset:0;z-index:10';
@@ -36,7 +37,7 @@ let seq = 0;
 const reply = (author, ago, text) => ({ id: `R${seq++}`, author, time: now - ago, text, images: [], videos: 0 });
 const post = (folder, from, ago, text, { images = [], videos = 0, replies = [], liked = false, read = false } = {}) => {
   const { subject, preview } = splitText(text);
-  return { id: `P${seq++}`, postId: `P${seq}`, folder, from, handle: from, time: now - ago, subject, preview, body: text, links: [], images, videos, liked, read, replies };
+  return { id: `P${seq++}`, postId: `P${seq}`, folder, from: senderName(from), handle: from, time: now - ago, subject, preview, body: text, links: [], images, videos, liked, read, replies };
 };
 
 const data = {
@@ -91,7 +92,23 @@ const paint = under.querySelector('canvas').getContext('2d');
 under.pause = () => { clip.pause(); under.style.display = 'none'; };
 (function draw() { if (clip.readyState >= 2) paint.drawImage(clip, 0, 0, 960, 540); requestAnimationFrame(draw); })();
 
+// The boss key (`): the same dull work mails the extension shows.
+const boss = { on: false, id: 'boss0', read: new Set(['boss0']) };
+const bossList = () => bossMails(lang).map(m => ({ ...m, unread: m.unread && !boss.read.has(m.id) })).sort((a, b) => b.time - a.time);
+
 function render() {
+  if (boss.on) {
+    const list = bossList();
+    const unread = list.filter(m => m.unread).length;
+    document.title = unread ? t('tabTitleUnread', String(unread)) : t('tabTitle');
+    view.render({
+      boss: true, theme: host.dataset.theme, locale, filter: 'all', folder: 'inbox',
+      folders: ['inbox', 'following', 'activity', 'sent'].map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
+      mails: list, selectedId: boss.id, reading: { mail: list.find(m => m.id === boss.id), thread: null, open: null, compose: null },
+      unread, skipped: 0, failed: false, scrollToSelected: false,
+    });
+    return;
+  }
   const mail = selected();
   const unread = data.inbox.filter(m => !m.read).length;
   document.title = unread ? t('tabTitleUnread', String(unread)) : t('tabTitle');
@@ -131,8 +148,13 @@ function select(id) {
 
 const view = createView(root, {
   t,
-  onFolder(f) { state.folder = f; state.selectedId = null; state.thread = null; state.compose = null; closeAttachment(); render(); },
-  onSelect: select,
+  onFolder(f) { if (boss.on) return; state.folder = f; state.selectedId = null; state.thread = null; state.compose = null; closeAttachment(); render(); },
+  onSelect(id) {
+    if (!boss.on) { select(id); return; }
+    boss.id = id;
+    boss.read.add(id);
+    render();
+  },
   onNearBottom() {},
   onToggleAttachment(key) {
     const mail = selected();
@@ -175,6 +197,14 @@ const viewer = createVideoViewer({ win: window, host, frame: view.frame });
 
 addEventListener('keydown', e => {
   if (e.composedPath()[0]?.tagName === 'TEXTAREA') return;
+  if (e.code === 'Backquote') {
+    e.preventDefault();
+    boss.on = !boss.on;
+    if (boss.on) { closeAttachment(); clip.pause(); }
+    render();
+    return;
+  }
+  if (boss.on) return;
   if (e.key === 'Escape' && state.open) { closeAttachment(); render(); return; }
   const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
   if (!step) return;

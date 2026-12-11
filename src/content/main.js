@@ -10,6 +10,7 @@ import { createDriver, Superseded } from './driver.js';
 import { createTabLook } from './tab-look.js';
 import { createView } from './view.js';
 import { createVideoViewer } from './video-viewer.js';
+import { bossMails } from './boss.js';
 
 const SCAN_DELAY = 300; // ms after the last page change before reading it, project-defined
 const NO_REPLY_WAIT = 2000; // ms with the post shown and no reply before saying "no replies", project-defined
@@ -58,7 +59,31 @@ function createController(root, host, onDead) {
     compose: null,
     // Opened straight on a single post: that post becomes the first mail.
     startPost: postIdFromPath(location.pathname),
+    // The boss key: dull work mails cover everything until it is pressed again.
+    boss: false,
+    bossId: 'boss0',
+    bossRead: new Set(['boss0']),
   };
+
+  const bossList = () => bossMails(t('lang'))
+    .map(m => ({ ...m, unread: m.unread && !state.bossRead.has(m.id) }))
+    .sort((a, b) => b.time - a.time);
+
+  // Videos stop, not only go quiet: Threads may start one again under the cover, so any start is stopped too.
+  const pauseVideos = () => document.querySelectorAll('video').forEach(v => v.pause());
+  const onPlay = e => {
+    if (state.boss && e.target instanceof HTMLVideoElement) e.target.pause();
+  };
+  document.addEventListener('play', onPlay, true);
+
+  function toggleBoss() {
+    state.boss = !state.boss;
+    if (state.boss) {
+      closeAttachment();
+      pauseVideos();
+    }
+    render();
+  }
 
   // The list as shown: newest first, as mail apps sort (Threads' own feed order is not by time), and
   // with "unread" keeping the open mail until another one is picked.
@@ -117,7 +142,7 @@ function createController(root, host, onDead) {
   }
 
   function more() {
-    if (holdsVideoPost() || sending() || state.flagging) return;
+    if (state.boss || holdsVideoPost() || sending() || state.flagging) return;
     if (Date.now() - state.moreAt < MORE_GAP) return;
     if (state.open && state.open.startsWith('video')) return;
     if (state.thread && state.thread.status === 'loading' && postIdFromPath(location.pathname)) return;
@@ -128,7 +153,7 @@ function createController(root, host, onDead) {
   const view = createView(root, {
     t,
     onFolder(folder) {
-      if (sending()) return;
+      if (sending() || state.boss) return;
       state.compose = null;
       state.folder = folder;
       state.folderSince = Date.now();
@@ -139,7 +164,15 @@ function createController(root, host, onDead) {
       later(render, FOLDER_WAIT + 100);
       render();
     },
-    onSelect: select,
+    onSelect(id) {
+      if (!state.boss) {
+        select(id);
+        return;
+      }
+      state.bossId = id;
+      state.bossRead.add(id);
+      render();
+    },
     onNearBottom: more,
     // One attachment at a time: opening one closes the other, opening it again closes it.
     onToggleAttachment(key) {
@@ -242,6 +275,7 @@ function createController(root, host, onDead) {
       });
     },
     onFilter(filter) {
+      if (state.boss) return;
       state.filter = filter;
       render();
     },
@@ -330,12 +364,40 @@ function createController(root, host, onDead) {
     render();
   }
 
+  function renderBoss() {
+    const mails = bossList();
+    const unread = mails.filter(m => m.unread).length;
+    const mail = mails.find(m => m.id === state.bossId);
+    view.render({
+      boss: true,
+      theme: host.dataset.theme || 'auto',
+      locale: chrome.i18n.getUILanguage(),
+      filter: 'all',
+      folder: 'inbox',
+      folders: FOLDERS.map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
+      mails,
+      selectedId: state.bossId,
+      reading: { mail, thread: null, open: null, compose: null },
+      unread,
+      skipped: 0,
+      failed: false,
+      scrollToSelected: state.scrollToSelected,
+    });
+    state.scrollToSelected = false;
+    tab.set(unread ? t('tabTitleUnread', String(unread)) : t('tabTitle'));
+  }
+
   function render() {
+    if (state.boss) {
+      renderBoss();
+      return;
+    }
     const all = mailbox.list(state.folder);
     const mails = shownList().map(m => ({ ...m, unread: !mailbox.isRead(m.id) }));
     const mail = selected();
     const onFolderPage = folderOfPath(location.pathname, getMe()) === state.folder;
     view.render({
+      boss: false,
       theme: host.dataset.theme || 'auto',
       locale: chrome.i18n.getUILanguage(),
       filter: state.filter,
@@ -354,11 +416,31 @@ function createController(root, host, onDead) {
     tab.set(n ? t('tabTitleUnread', String(n)) : t('tabTitle'));
   }
 
-  // Up/down or j/k move through the list.
+  // Up/down or j/k move through the list; ` (the key under Esc) is the boss key.
   function onKey(e) {
     // Typing a reply: the keys are text, not list moves.
     const target = e.composedPath()[0];
     if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
+    // By the key's place, not its letter: with a Chinese input method on it may not type `.
+    if (e.code === 'Backquote' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleBoss();
+      return;
+    }
+    if (state.boss) {
+      const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
+      if (!step || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const list = bossList();
+      const at = list.findIndex(m => m.id === state.bossId);
+      state.bossId = list[Math.min(list.length - 1, Math.max(0, at + step))].id;
+      state.bossRead.add(state.bossId);
+      state.scrollToSelected = true;
+      render();
+      return;
+    }
     if (e.key === 'Escape' && state.open) {
       e.preventDefault();
       e.stopPropagation();
@@ -410,6 +492,7 @@ function createController(root, host, onDead) {
       clearTimeout(pending);
       for (const id of timers) clearTimeout(id);
       removeEventListener('keydown', onKey, true);
+      document.removeEventListener('play', onPlay, true);
       clearInterval(moreTimer);
       viewer.close();
       tab.restore();

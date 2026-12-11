@@ -28,6 +28,18 @@ const cursor = () => {
       requestAnimationFrame(() => { r.style.transform = 'scale(1.6)'; r.style.opacity = '0'; });
       setTimeout(() => r.remove(), 500);
     }, true);
+    // A key pressed shows as a keycap at the bottom, so the video shows what was pressed.
+    const cap = document.createElement('div');
+    cap.style.cssText = 'position:fixed;left:50%;bottom:48px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;min-width:44px;padding:8px 14px;border-radius:8px;background:rgba(17,17,17,.82);color:#fff;font:600 22px/1.2 system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s';
+    document.documentElement.append(cap);
+    let hide = 0;
+    addEventListener('keydown', e => {
+      if (e.composedPath()[0]?.tagName === 'TEXTAREA') return;
+      cap.textContent = e.code === 'Backquote' ? '`' : e.key;
+      cap.style.opacity = '1';
+      clearTimeout(hide);
+      hide = setTimeout(() => { cap.style.opacity = '0'; }, 900);
+    }, true);
   });
 };
 
@@ -67,7 +79,7 @@ const shot = name => page.screenshot({ path: path.join(out, `${name}.png`) });
 const row = who => page.locator('.row', { hasText: who });
 
 await wait(1200);
-await click(row('coffee.lab'), 1400);
+await click(row('Coffee Lab'), 1400);
 await shot('overview');
 await click(page.locator('.card', { hasText: 'image1.jpg' }), 1800);
 await shot('photo');
@@ -77,10 +89,17 @@ await page.keyboard.type(lang === 'en' ? 'Looks great! See you there this weeken
 await wait(500);
 await shot('reply');
 await click(page.locator('.c-send'), 2200);
-await click(row('travel.kai'), 1200);
+await click(row('Travel Kai'), 1200);
 await click(page.locator('.card', { hasText: 'video1.mp4' }), 3200);
 await shot('video');
 await click(page.locator('.v-close'), 800);
+// The boss key: dull work mail, then back to the same mail.
+await page.keyboard.press('Backquote');
+await wait(2000); // the keycap has faded
+await shot('boss');
+await wait(800);
+await page.keyboard.press('Backquote');
+await wait(1200);
 await page.keyboard.press('j');
 await wait(900);
 await page.keyboard.press('j');
@@ -90,7 +109,7 @@ await click(page.locator('.folder', { hasText: t('folder_inbox') }).last(), 800)
 await click(page.locator('.tab', { hasText: t('filter_unread') }), 1300);
 await click(page.locator('.tab', { hasText: t('filter_all') }), 700);
 await click(page.locator('.theme'), 700);
-await click(row('cat.daily'), 1800);
+await click(row('Cat Daily'), 1800);
 await shot('dark');
 await wait(600);
 
@@ -115,7 +134,7 @@ ffmpeg('-f', 'concat', '-safe', '0', '-i', path.join(out, 'frames.txt'), '-vf', 
   '-c:v', 'libx264', '-crf', '22', '-preset', 'slow', '-movflags', '+faststart', '-an', mp4);
 ffmpeg('-i', mp4, '-vf', 'fps=10,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=220:stats_mode=diff[p];'
   + '[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', path.join(docs, 'demo.gif'));
-for (const name of ['overview', 'photo', 'reply', 'video', 'dark']) {
+for (const name of ['overview', 'photo', 'reply', 'video', 'boss', 'dark']) {
   ffmpeg('-i', path.join(out, `${name}.png`), '-map_metadata', '-1', path.join(docs, `${name}.png`));
 }
 console.log(`${lang}: ${frames.length} frames, ${(frames[frames.length - 1].ts - frames[0].ts).toFixed(1)} s, saved to ${path.relative(root, docs)}`);

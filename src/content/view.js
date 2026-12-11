@@ -1,7 +1,7 @@
 // The mail view, drawn inside a shadow root so Threads' styles and ours never meet.
 // Only draws: every decision comes from main.js through render(model). The layout follows common
 // desktop mail apps; no product's name, logo or icons are used.
-import { listTime, fullTime, attachments, dateGroup, weekdayLong } from './mail.js';
+import { listTime, fullTime, attachments, dateGroup, weekdayLong, senderName, plain } from './mail.js';
 
 const NEAR_BOTTOM = 300; // px from the end of the list that asks for more mail, project-defined
 
@@ -161,12 +161,12 @@ export function createView(root, {
         class: ['row', m.unread ? 'unread' : '', m.id === model.selectedId ? 'selected' : ''].join(' ').trim(),
         onclick: () => onSelect(m.id),
       },
-      h('div', { class: 'row-top' }, h('span', { class: 'from' }, m.from),
+      h('div', { class: 'row-top' }, h('span', { class: 'from' }, plain(m.from)),
         m.liked ? icon('flag', 'icon row-flag') : null,
         m.images.length || m.videos ? icon('clip', 'icon clip') : null),
-      h('div', { class: 'row-mid' }, h('span', { class: 'subject' }, m.subject || t('noSubject')),
+      h('div', { class: 'row-mid' }, h('span', { class: 'subject' }, plain(m.subject) || t('noSubject')),
         h('span', { class: 'time' }, listTime(m.time, model.locale))),
-      m.preview ? h('div', { class: 'preview' }, m.preview) : null));
+      plain(m.preview) ? h('div', { class: 'preview' }, plain(m.preview)) : null));
     }
     rows.replaceChildren(...out);
     const sel = rows.querySelector('.selected');
@@ -196,6 +196,8 @@ export function createView(root, {
     if (composeFor !== c) {
       composeFor = c;
       composeText = h('textarea', { class: 'c-text', rows: 4, placeholder: t('replyPlaceholder') });
+      // Back from the boss screen: what was typed is still there.
+      composeText.value = c.text || '';
       composeText.addEventListener('input', () => {
         onReplyText(composeText.value);
         composeSend.disabled = !composeText.value.trim();
@@ -225,7 +227,7 @@ export function createView(root, {
           : thread.replies.map(p => h('div', { class: 'reply' },
             h('span', { class: 'avatar small' }, p.author.slice(0, 2).toUpperCase()),
             h('div', { class: 'reply-main' },
-              h('div', { class: 'reply-top' }, h('span', { class: 'from' }, p.author), h('span', { class: 'time' }, fullTime(p.time, locale)),
+              h('div', { class: 'reply-top' }, h('span', { class: 'from' }, senderName(p.author)), h('span', { class: 'time' }, fullTime(p.time, locale)),
                 h('button', { class: 'reply-btn', title: t('toolReply'), onclick: () => onReplyStart(p.id, p.author) }, icon('reply'))),
               h('div', { class: 'reply-body' }, p.text || ''),
               p.images.length || p.videos ? h('div', { class: 'muted' }, t('replyHasFiles', String(p.images.length + p.videos))) : null,
@@ -261,9 +263,9 @@ export function createView(root, {
     reader.replaceChildren(...[
       h('h1', { class: 'r-subject' }, m.subject || t('noSubject')),
       h('div', { class: 'r-meta' },
-        h('span', { class: 'avatar' }, m.handle.slice(0, 2).toUpperCase()),
+        h('span', { class: 'avatar' }, (m.handle || m.from).slice(0, 2).toUpperCase()),
         h('div', { class: 'r-who' },
-          h('div', { class: 'r-from' }, m.from, h('span', { class: 'r-addr' }, ` <@${m.handle}>`)),
+          h('div', { class: 'r-from' }, m.from, m.handle ? h('span', { class: 'r-addr' }, ` <@${m.handle}>`) : null),
           h('div', { class: 'r-to' }, h('span', { class: 'r-label' }, t('toLabel')), t('toMe'))),
         h('div', { class: 'r-side' }, actions, h('div', { class: 'r-time' }, fullTime(m.time, model.locale)))),
       files.length ? h('div', { class: 'cards' }, files.map(f => h('button', {
@@ -285,8 +287,14 @@ export function createView(root, {
     readerMail = m.id;
   }
 
+  // Where the lists were scrolled when the boss screen came up, put back when it goes.
+  let bossShown = false;
+  let scrolled = null;
+
   return {
     render(model) {
+      const boss = Boolean(model.boss);
+      if (boss && !bossShown) scrolled = { rows: rows.scrollTop, reader: reader.scrollTop };
       // The button shows the current choice; clicking moves to the next (system, light, dark).
       themeBtn.replaceChildren(icon(model.theme));
       themeBtn.title = t(`theme_${model.theme}`);
@@ -296,6 +304,11 @@ export function createView(root, {
       const parts = [t('statusTotal', String(model.mails.length)), t('statusUnread', String(model.unread))];
       if (model.skipped) parts.push(t('statusSkipped', String(model.skipped)));
       statusLeft.textContent = parts.join('    ');
+      if (!boss && bossShown && scrolled) {
+        rows.scrollTop = scrolled.rows;
+        reader.scrollTop = scrolled.reader;
+      }
+      bossShown = boss;
     },
     frame,
     nearEnd() {

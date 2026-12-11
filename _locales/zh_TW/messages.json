@@ -205,5 +205,9 @@
   },
   "replyFailed": {
     "message": "無法傳送，沒有送出。"
+  },
+  "lang": {
+    "message": "zh",
+    "description": "Which fake work mails the boss key shows: zh or en."
   }
 }

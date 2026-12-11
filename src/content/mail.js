@@ -1,13 +1,51 @@
 // Turns what was read from Threads into mails. No chrome.* and no DOM here.
-const SUBJECT_MAX = 60; // characters, project-defined
+const SUBJECT_WIDTH = 40; // columns, a CJK character counting two: about 20 Chinese characters, project-defined
+const WIDE = /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6\u{20000}-\u{3FFFD}]/u;
+const SENTENCE_END = /[。！？!?；;]/;
+const PAUSE = /[，、：:]/;
+const SUBJECT_MIN = 6; // characters before a comma for it to end the subject, project-defined
 
+// Like a work mail: the subject is the first sentence, kept short; the rest of the text is the preview.
 export function splitText(text) {
   const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
   if (lines.length === 0) return { subject: '', preview: '' };
   const chars = [...lines[0]];
-  const subject = chars.length > SUBJECT_MAX ? `${chars.slice(0, SUBJECT_MAX).join('')}…` : lines[0];
-  return { subject, preview: lines.slice(1).join(' ') };
+  let cut = chars.length;
+  let cutShort = false;
+  let pause = -1; // just after the last comma that fits
+  let width = 0;
+  for (let i = 0; i < chars.length; i += 1) {
+    width += WIDE.test(chars[i]) ? 2 : 1;
+    if (width > SUBJECT_WIDTH) {
+      // Too long: stop at a comma when one leaves a subject worth reading, else cut and mark it.
+      if (pause >= SUBJECT_MIN) cut = pause;
+      else {
+        cut = i;
+        cutShort = true;
+      }
+      break;
+    }
+    if (SENTENCE_END.test(chars[i]) || (chars[i] === '.' && chars[i + 1] === ' ')) {
+      cut = i + 1;
+      break;
+    }
+    if (PAUSE.test(chars[i]) || (chars[i] === ',' && chars[i + 1] === ' ')) pause = i + 1;
+  }
+  let subject = chars.slice(0, cut).join('').trim();
+  // A subject does not end in a full stop or a comma; ! and ? stay.
+  if (cutShort) subject += '…';
+  else subject = subject.replace(/[。.，,、：:；;]+$/, '');
+  const rest = chars.slice(cut).join('').trim();
+  return { subject, preview: [rest, ...lines.slice(1)].filter(Boolean).join(' ') };
 }
+
+// "coffee.lab" reads as a name: "Coffee Lab".
+export const senderName = handle => handle.split(/[._]+/).filter(Boolean)
+  .map(w => w[0].toUpperCase() + w.slice(1)).join(' ') || handle;
+
+// Emoji give a social post away in the list; the reading pane keeps them.
+const EMOJI = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu;
+export const plain = text => text.replace(EMOJI, '').replace(/\s{2,}/g, ' ').trim();
 
 export function postToMail(post, folder, pageY) {
   const { subject, preview } = splitText(post.text);
@@ -16,7 +54,7 @@ export function postToMail(post, folder, pageY) {
     postId: post.id,
     folder,
     pageY,
-    from: post.author,
+    from: senderName(post.author),
     handle: post.author,
     time: post.time,
     subject,
@@ -39,7 +77,7 @@ export function activityToMail(item, folder, pageY) {
     postId: item.postId,
     folder,
     pageY,
-    from: item.others ? `${item.author} ${item.others}` : item.author,
+    from: item.others ? `${senderName(item.author)} ${item.others}` : senderName(item.author),
     handle: item.author,
     time: item.time,
     subject,

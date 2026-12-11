@@ -205,5 +205,9 @@
   },
   "replyFailed": {
     "message": "Couldn't send. Nothing was sent."
+  },
+  "lang": {
+    "message": "en",
+    "description": "Which fake work mails the boss key shows: zh or en."
   }
 }
