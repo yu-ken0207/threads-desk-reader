@@ -1,12 +1,18 @@
 # Desk Reader: Threads as an office inbox
 
+Looks like you're answering email. You're on Threads.
+
 Turn the Threads website into a mail app: read, like and reply, all from an inbox. A free Chrome extension.
 
 **English** | [繁體中文](README.zh-TW.md)
 
 ![Desk Reader demo: opening mail, viewing a photo, liking, replying, playing a video, switching to dark mode](docs/en/demo.gif)
 
-([Download the full-quality demo video, MP4](docs/en/demo.mp4). All accounts, posts and photos in the demo are made up.)
+([Download the full-quality demo video, MP4](docs/en/demo.mp4). All accounts, posts, coffee and cats in the demo are made up.)
+
+### 👉 [Download it free](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip), then follow [8 simple steps](#install-step-by-step). About 3 minutes.
+
+New to GitHub? No worries: this page is the manual, just keep scrolling. No coding, and no GitHub account needed.
 
 - [What it is](#what-it-is)
 - [Features](#features)
@@ -18,30 +24,39 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 ## What it is
 
-Desk Reader is a Chrome extension. Once it is installed, the Threads website (threads.com) looks like a desktop mail app:
+The scariest part of scrolling Threads at work isn't running out of posts. It's footsteps behind you.
 
-- Every post becomes a "mail". Click it to read the whole post and its replies.
-- Photos and videos become "attachments" that open only when you click them.
-- The browser tab says "Inbox" and shows an envelope icon.
-- You can like posts (with a flag) and reply.
+Desk Reader is a Chrome extension. Once it's installed, the Threads website (threads.com) turns into a mail app so serious it's almost boring:
 
-It is for anyone who wants to read Threads quietly at the office, in class or in a café. Threads still runs underneath: Desk Reader only changes the look, scrolls the page and presses Threads' own buttons for you.
+- Every post is a "mail". Click it to read the whole thing and its replies.
+- Food pics, cat pics and travel videos are filed away as "attachments" that open only when you click.
+- The browser tab says "Inbox" and wears an envelope icon. Even the tab is working hard.
+- A like is a "flag" and a reply is, well, a reply. It all looks like business.
+
+Threads still runs underneath. Desk Reader just puts it in a suit, scrolls the page and presses Threads' own buttons for you.
+
+### When it comes in handy
+
+- The five minutes before a meeting, when everyone is "checking email". So are you.
+- Lunch at your desk, with your manager at the next table.
+- Waiting for a build, a download or a report to finish.
+- In the library, when the person next to you keeps glancing at your screen.
 
 ## Features
 
 | | |
 |---|---|
-| ![Inbox](docs/en/overview.png) | **Inbox**<br>Posts are listed as mail, newest first, grouped under Today, Yesterday and the weekday. Four folders on the left: Inbox (For you), Following, Notifications and Sent (your own posts). Scroll to the end to load more. |
-| ![Photo attachment](docs/en/photo.png) | **Photo attachments**<br>Mail with photos shows a paperclip. Photos are listed as attachments like image1.jpg: click to open one in place, click again to close it. |
-| ![Video attachment](docs/en/video.png) | **Video attachments**<br>Videos are listed as video1.mp4 and play in a small window. Close it with ✕ or Esc. One attachment is open at a time. |
-| ![Reply](docs/en/reply.png) | **Reply and like**<br>Reply at the top right answers the post; the small arrow beside each reply answers that reply. The flag is a like: click again to take it back. |
-| ![Dark mode](docs/en/dark.png) | **Dark mode**<br>Follows your computer's setting. The button at the top right switches between system, light and dark. |
+| ![Inbox](docs/en/overview.png) | **Inbox**<br>Today's hot takes, yesterday's drama and Wednesday's deep thoughts, all listed as mail, newest first. Four folders on the left: Inbox (For you), Following, Notifications and Sent (your own posts). Scroll to the end to load more. |
+| ![Photo attachment](docs/en/photo.png) | **Photo attachments**<br>Mail with photos gets a paperclip. Photos are named like image1.jpg, which sounds just like a chart in a report. Click to open one in place, click again to put it away. Faster than switching windows. |
+| ![Video attachment](docs/en/video.png) | **Video attachments**<br>Videos are named video1.mp4 and play in a small window, muted to start (this matters). ✕ or Esc closes it instantly. One attachment at a time. |
+| ![Reply](docs/en/reply.png) | **Reply and like**<br>Reply at the top right answers the post; the small arrow beside each reply answers that reply. Typing looks exactly like answering email, so nobody will wonder. The flag is a like: click again to take it back. |
+| ![Dark mode](docs/en/dark.png) | **Dark mode**<br>Easy on the eyes when you're working late. Follows your computer's setting. The button at the top right switches between system, light and dark. |
 
 Also: show only unread mail, move through the list with ↑ ↓ (or j, k), and the unread count in the tab title.
 
 ## Install, step by step
 
-It takes about 3 minutes and needs no technical knowledge. You need **Chrome on a computer** (Edge, Brave and other Chromium browsers work too) and a Threads account.
+It takes about 3 minutes, less than making a coffee, and needs no technical knowledge. You need **Chrome on a computer** (Edge, Brave and other Chromium browsers work too) and a Threads account.
 
 > Desk Reader isn't in the Chrome Web Store yet, so it is installed with Chrome's built-in "Load unpacked" option, shown below.
 
@@ -94,7 +109,7 @@ Click the puzzle-piece icon at Chrome's top right, find Desk Reader and click th
 
 ### Step 8: Start reading
 
-Open https://www.threads.com/ and sign in (if it's already open, press F5 to reload). When you see the inbox, you're done!
+Open https://www.threads.com/ and sign in (if it's already open, press F5 to reload). See the inbox? Congratulations: from now on you look extremely busy.
 
 ## How to use it
 
@@ -137,7 +152,10 @@ Open https://www.threads.com/ and sign in (if it's already open, press F5 to rel
 4. The address must be `www.threads.com`. The phone app and other sites don't change.
 
 **Are likes and replies real?**
-Yes. The flag really likes the post and Send really replies from your account, where everyone can see it. Desk Reader never does anything you didn't click.
+Yes. The flag really likes the post and Send really replies from your account, where everyone can see it. It looks like email, but it doesn't go out like email, so think before you send. Desk Reader never does anything you didn't click.
+
+**So my company can't tell I'm on Threads?**
+It only fools the person standing behind you. Your company's network can still see that you're visiting threads.com: Desk Reader changes the look, not the connection. How you use it at work is up to you.
 
 **Why do some posts say I can't reply?**
 When the author's settings don't allow your reply (for example, a private profile can only reply to its followers), Threads offers no reply box, so Desk Reader tells you instead of typing anything.
@@ -152,12 +170,12 @@ While a post with a video is selected, the page stays on that post (that's where
 Desk Reader reads the Threads web page as it is drawn today, so a Threads update can break parts of it for a while. Please report it in [Issues](https://github.com/yu-ken0207/threads-desk-reader/issues) or wait for a new version.
 
 **Does it work on my phone?**
-No. Only Chrome (and other Chromium browsers) on a computer.
+No. Only Chrome (and other Chromium browsers) on a computer. Phones are easy enough to hide already.
 
 ## Privacy
 
 - Desk Reader reads only what Threads has already put on your screen.
-- It connects to no website of its own and collects or sends nothing.
+- It connects to no website of its own and collects or sends nothing. What you read stays between you (and Threads).
 - It stores two settings in your Chrome: whether the mail view is on, and the theme.
 - Permissions: `storage` for those two settings, and `https://www.threads.com/*` to draw the mail view on Threads.
 
