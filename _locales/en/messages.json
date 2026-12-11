@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Desk Reader"
+    "message": "Desk Reader for Threads"
   },
   "extDescription": {
-    "message": "Shows Threads on the web as an office mail app: read, like and reply."
+    "message": "Shows Threads on the web as an office mail app: read, like and reply. Unofficial, not affiliated with Meta."
   },
   "search": {
     "message": "Search mail"

@@ -1,4 +1,4 @@
-# Desk Reader: Threads as an office inbox
+# Desk Reader for Threads
 
 Looks like you're answering email. You're on Threads.
 
@@ -191,6 +191,7 @@ No. Only Chrome (and other Chromium browsers) on a computer. Phones are easy eno
 - It connects to no website of its own and collects or sends nothing. What you read stays between you (and Threads).
 - It stores two settings in your Chrome: whether the mail view is on, and the theme.
 - Permissions: `storage` for those two settings, and `https://www.threads.com/*` to draw the mail view on Threads.
+- The full [privacy policy](PRIVACY.md) has the details.
 
 ## Disclaimer
 

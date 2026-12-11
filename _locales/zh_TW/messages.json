@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Desk Reader"
+    "message": "Desk Reader for Threads"
   },
   "extDescription": {
-    "message": "把 Threads 網頁版換成辦公郵件軟體的外觀，可以看、按讚和回覆。"
+    "message": "把 Threads 網頁版換成辦公郵件軟體的外觀，可以看、按讚和回覆。非官方工具，與 Meta 無關。"
   },
   "search": {
     "message": "搜尋郵件"

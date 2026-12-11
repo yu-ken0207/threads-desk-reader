@@ -1,4 +1,4 @@
-# Desk Reader：把 Threads 變成辦公室收件匣
+# Desk Reader for Threads
 
 表面上在回信，其實在滑 Threads。
 
@@ -191,6 +191,7 @@ Desk Reader 是照 Threads 網頁現在的樣子讀資料的，Threads 改版時
 - 它自己不連任何網站、不收集、也不傳送任何資料。你滑了什麼，只有你（和 Threads）知道。
 - 只在你的 Chrome 裡存兩個設定：郵件畫面開或關、外觀用哪一種。
 - 需要的權限：`storage`（存這兩個設定）、`https://www.threads.com/*`（在 Threads 上畫郵件畫面）。
+- 詳細內容見[隱私權政策](PRIVACY.zh-TW.md)。
 
 ## 聲明
 
