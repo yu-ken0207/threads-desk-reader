@@ -12,6 +12,8 @@
 
 ### 👉 [免費下載](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)，照著 [8 個步驟](#安裝教學一步一步)裝好，大約 3 分鐘
 
+💻 要在**電腦**上裝（Chrome、Edge 都可以），手機不行。
+
 第一次來 GitHub 嗎？別擔心，這一頁就是說明書，往下捲就對了。不用會寫程式，也不用註冊 GitHub。
 
 - [這是什麼](#這是什麼)
@@ -103,6 +105,8 @@ chrome://extensions
 
 ![安裝完成](docs/zh/install-done.png)
 
+> 之後 Chrome 有時會跳出「停用開發人員模式擴充功能」的提醒，這是正常的，按 ✕ 關掉就好，不要按「停用」。詳見下方[常見問題](#常見問題)。
+
 ### 第 7 步：把按鈕釘在工具列上（建議）
 
 按 Chrome 右上角的拼圖圖示，在清單裡找到 Desk Reader，按旁邊的圖釘。工具列上就會出現藍色信封按鈕，之後一鍵就能開關郵件畫面。
@@ -144,6 +148,9 @@ chrome://extensions
 - **完全移除**：在 `chrome://extensions` 的 Desk Reader 卡片上按「移除」，之後可以把資料夾刪掉。
 
 ## 常見問題
+
+**Chrome 跳出「停用開發人員模式擴充功能」，是中毒了嗎？**
+不是。只要是手動載入的擴充功能，Chrome 都會偶爾這樣提醒一下。按右上角的 ✕ 關掉就好。如果不小心按了「停用」，Desk Reader 會被關掉，到 `chrome://extensions` 把它的開關打開就回來了。
 
 **打開 Threads 沒有變成收件匣？**
 1. 先按 F5 重新整理 Threads。

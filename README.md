@@ -12,6 +12,8 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 ### 👉 [Download it free](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip), then follow [8 simple steps](#install-step-by-step). About 3 minutes.
 
+💻 Install it on a **computer** (Chrome or Edge). Phones aren't supported.
+
 New to GitHub? No worries: this page is the manual, just keep scrolling. No coding, and no GitHub account needed.
 
 - [What it is](#what-it-is)
@@ -103,6 +105,8 @@ Desk Reader appears with a blue envelope icon, and its switch at the bottom righ
 
 ![Installed](docs/en/install-done.png)
 
+> Later, Chrome may sometimes pop up "Disable developer mode extensions". That's normal: close it with ✕, don't click Disable. See the [FAQ](#faq).
+
 ### Step 7: Pin the button (recommended)
 
 Click the puzzle-piece icon at Chrome's top right, find Desk Reader and click the pin beside it. A blue envelope button now sits in the toolbar: one click turns the mail view off and on.
@@ -144,6 +148,9 @@ Open https://www.threads.com/ and sign in (if it's already open, press F5 to rel
 - **Remove**: click **Remove** on the Desk Reader card in `chrome://extensions`. You can then delete the folder.
 
 ## FAQ
+
+**Chrome says "Disable developer mode extensions". Is it a virus?**
+No. Chrome shows this reminder now and then for every extension you load by hand. Close it with the ✕ at the top right. If you clicked Disable by mistake, Desk Reader is switched off: turn its switch back on in `chrome://extensions`.
 
 **Threads doesn't turn into an inbox.**
 1. Reload Threads with F5.
