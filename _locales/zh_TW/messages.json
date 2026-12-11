@@ -1,0 +1,209 @@
+{
+  "extName": {
+    "message": "Desk Reader"
+  },
+  "extDescription": {
+    "message": "把 Threads 網頁版換成辦公郵件軟體的外觀，可以看、按讚和回覆。"
+  },
+  "search": {
+    "message": "搜尋郵件"
+  },
+  "toolNew": {
+    "message": "新增電子郵件"
+  },
+  "toolReply": {
+    "message": "回覆"
+  },
+  "toolReplyAll": {
+    "message": "全部回覆"
+  },
+  "toolForward": {
+    "message": "轉寄"
+  },
+  "folder_inbox": {
+    "message": "收件匣"
+  },
+  "folder_following": {
+    "message": "追蹤中"
+  },
+  "folder_activity": {
+    "message": "通知"
+  },
+  "folder_sent": {
+    "message": "寄件備份"
+  },
+  "empty": {
+    "message": "沒有郵件"
+  },
+  "cannotRead": {
+    "message": "無法讀取郵件"
+  },
+  "cannotReadHint": {
+    "message": "按擴充功能按鈕可以切回原本畫面"
+  },
+  "noSubject": {
+    "message": "(無主旨)"
+  },
+  "pickMail": {
+    "message": "選取一封郵件來閱讀"
+  },
+  "cannotPreview": {
+    "message": "這個附件無法預覽"
+  },
+  "openOriginal": {
+    "message": "在原網頁開啟"
+  },
+  "repliesTitle": {
+    "message": "回覆 ($1)"
+  },
+  "repliesTitleBare": {
+    "message": "回覆"
+  },
+  "loadingReplies": {
+    "message": "正在載入回覆…"
+  },
+  "repliesFailed": {
+    "message": "無法載入回覆"
+  },
+  "noReplies": {
+    "message": "沒有回覆"
+  },
+  "replyHasFiles": {
+    "message": "附件 $1 個"
+  },
+  "statusTotal": {
+    "message": "項目: $1"
+  },
+  "statusUnread": {
+    "message": "未讀取: $1"
+  },
+  "statusSkipped": {
+    "message": "略過 $1 則"
+  },
+  "tabTitle": {
+    "message": "收件匣"
+  },
+  "tabTitleUnread": {
+    "message": "收件匣 ($1)"
+  },
+  "badgeOff": {
+    "message": "關"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "loadingVideo": {
+    "message": "正在載入影片…"
+  },
+  "theme_auto": {
+    "message": "外觀：跟隨系統"
+  },
+  "theme_light": {
+    "message": "外觀：淺色"
+  },
+  "theme_dark": {
+    "message": "外觀：深色"
+  },
+  "menuFile": {
+    "message": "檔案"
+  },
+  "menuHome": {
+    "message": "常用"
+  },
+  "menuSendReceive": {
+    "message": "傳送/接收"
+  },
+  "menuFolder": {
+    "message": "資料夾"
+  },
+  "menuView": {
+    "message": "檢視"
+  },
+  "menuHelp": {
+    "message": "說明"
+  },
+  "favourites": {
+    "message": "我的最愛"
+  },
+  "mailbox": {
+    "message": "我的信箱"
+  },
+  "filter_all": {
+    "message": "全部"
+  },
+  "filter_unread": {
+    "message": "未讀取"
+  },
+  "byDate": {
+    "message": "依日期"
+  },
+  "group_today": {
+    "message": "今天"
+  },
+  "group_yesterday": {
+    "message": "昨天"
+  },
+  "group_lastWeek": {
+    "message": "上週"
+  },
+  "group_older": {
+    "message": "更早"
+  },
+  "toLabel": {
+    "message": "收件者"
+  },
+  "toMe": {
+    "message": "我"
+  },
+  "kind_image": {
+    "message": "圖片"
+  },
+  "kind_video": {
+    "message": "影片"
+  },
+  "moreActions": {
+    "message": "其他動作"
+  },
+  "statusSynced": {
+    "message": "所有資料夾都是最新狀態。"
+  },
+  "statusConnected": {
+    "message": "已連線"
+  },
+  "flagSet": {
+    "message": "標上旗標"
+  },
+  "flagClear": {
+    "message": "清除旗標"
+  },
+  "replyTo": {
+    "message": "回覆 @$1"
+  },
+  "replyPlaceholder": {
+    "message": "輸入回覆內容"
+  },
+  "send": {
+    "message": "傳送"
+  },
+  "discard": {
+    "message": "捨棄"
+  },
+  "replySending": {
+    "message": "傳送中…"
+  },
+  "replySent": {
+    "message": "已傳送"
+  },
+  "replyNotAllowed": {
+    "message": "這封無法回覆：頁面上沒有回覆框，可能是對方的設定不允許你回覆。"
+  },
+  "replyUnsure": {
+    "message": "不確定有沒有送出，請到原網頁確認，不要再按一次傳送。"
+  },
+  "replyStopped": {
+    "message": "傳送被中斷，沒有送出。"
+  },
+  "replyFailed": {
+    "message": "無法傳送，沒有送出。"
+  }
+}

@@ -1,0 +1,4 @@
+node_modules/
+local-snapshots/
+*.tmp.mjs
+tools/showcase/out/

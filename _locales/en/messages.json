@@ -1,0 +1,209 @@
+{
+  "extName": {
+    "message": "Desk Reader"
+  },
+  "extDescription": {
+    "message": "Shows Threads on the web as an office mail app: read, like and reply."
+  },
+  "search": {
+    "message": "Search mail"
+  },
+  "toolNew": {
+    "message": "New mail"
+  },
+  "toolReply": {
+    "message": "Reply"
+  },
+  "toolReplyAll": {
+    "message": "Reply all"
+  },
+  "toolForward": {
+    "message": "Forward"
+  },
+  "folder_inbox": {
+    "message": "Inbox"
+  },
+  "folder_following": {
+    "message": "Following"
+  },
+  "folder_activity": {
+    "message": "Notifications"
+  },
+  "folder_sent": {
+    "message": "Sent"
+  },
+  "empty": {
+    "message": "No mail"
+  },
+  "cannotRead": {
+    "message": "Cannot read mail"
+  },
+  "cannotReadHint": {
+    "message": "Click the extension button to switch back to the original page"
+  },
+  "noSubject": {
+    "message": "(no subject)"
+  },
+  "pickMail": {
+    "message": "Select a mail to read"
+  },
+  "cannotPreview": {
+    "message": "This attachment cannot be previewed"
+  },
+  "openOriginal": {
+    "message": "Open in original page"
+  },
+  "repliesTitle": {
+    "message": "Replies ($1)"
+  },
+  "repliesTitleBare": {
+    "message": "Replies"
+  },
+  "loadingReplies": {
+    "message": "Loading replies…"
+  },
+  "repliesFailed": {
+    "message": "Cannot load replies"
+  },
+  "noReplies": {
+    "message": "No replies"
+  },
+  "replyHasFiles": {
+    "message": "$1 attachments"
+  },
+  "statusTotal": {
+    "message": "Items: $1"
+  },
+  "statusUnread": {
+    "message": "Unread: $1"
+  },
+  "statusSkipped": {
+    "message": "$1 skipped"
+  },
+  "tabTitle": {
+    "message": "Inbox"
+  },
+  "tabTitleUnread": {
+    "message": "Inbox ($1)"
+  },
+  "badgeOff": {
+    "message": "OFF"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "loadingVideo": {
+    "message": "Loading video…"
+  },
+  "theme_auto": {
+    "message": "Appearance: system"
+  },
+  "theme_light": {
+    "message": "Appearance: light"
+  },
+  "theme_dark": {
+    "message": "Appearance: dark"
+  },
+  "menuFile": {
+    "message": "File"
+  },
+  "menuHome": {
+    "message": "Home"
+  },
+  "menuSendReceive": {
+    "message": "Send / Receive"
+  },
+  "menuFolder": {
+    "message": "Folder"
+  },
+  "menuView": {
+    "message": "View"
+  },
+  "menuHelp": {
+    "message": "Help"
+  },
+  "favourites": {
+    "message": "Favorites"
+  },
+  "mailbox": {
+    "message": "My mailbox"
+  },
+  "filter_all": {
+    "message": "All"
+  },
+  "filter_unread": {
+    "message": "Unread"
+  },
+  "byDate": {
+    "message": "By date"
+  },
+  "group_today": {
+    "message": "Today"
+  },
+  "group_yesterday": {
+    "message": "Yesterday"
+  },
+  "group_lastWeek": {
+    "message": "Last week"
+  },
+  "group_older": {
+    "message": "Older"
+  },
+  "toLabel": {
+    "message": "To"
+  },
+  "toMe": {
+    "message": "me"
+  },
+  "kind_image": {
+    "message": "Image"
+  },
+  "kind_video": {
+    "message": "Video"
+  },
+  "moreActions": {
+    "message": "More actions"
+  },
+  "statusSynced": {
+    "message": "All folders are up to date."
+  },
+  "statusConnected": {
+    "message": "Connected"
+  },
+  "flagSet": {
+    "message": "Flag"
+  },
+  "flagClear": {
+    "message": "Clear flag"
+  },
+  "replyTo": {
+    "message": "Reply to @$1"
+  },
+  "replyPlaceholder": {
+    "message": "Write your reply"
+  },
+  "send": {
+    "message": "Send"
+  },
+  "discard": {
+    "message": "Discard"
+  },
+  "replySending": {
+    "message": "Sending…"
+  },
+  "replySent": {
+    "message": "Sent"
+  },
+  "replyNotAllowed": {
+    "message": "Can't reply: there is no reply box on the page. The author's settings may not allow your reply."
+  },
+  "replyUnsure": {
+    "message": "Not sure it was sent. Check the original page before sending again."
+  },
+  "replyStopped": {
+    "message": "Sending was interrupted. Nothing was sent."
+  },
+  "replyFailed": {
+    "message": "Couldn't send. Nothing was sent."
+  }
+}

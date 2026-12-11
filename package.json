@@ -1,0 +1,17 @@
+{
+  "name": "desk-reader",
+  "private": true,
+  "description": "Read Threads on the web as if it were your work inbox.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "media:demo": "node tools/showcase/record.mjs",
+    "media:install": "node tools/showcase/install-shots.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vitest": "^5.1.2",
+    "playwright-core": "^1.66.0"
+  }
+}

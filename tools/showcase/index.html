@@ -1,0 +1,190 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Inbox</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  /* Stands in for the Threads video under the mail view: the viewer cuts a hole to show it. */
+  #under { position: fixed; left: 50%; top: 50%; width: 720px; height: 405px; transform: translate(-36%, -46%); background: #000; z-index: 20; display: none; }
+</style></head><body>
+<div id="under"><canvas width="960" height="540" style="width:100%;height:100%;display:block"></canvas></div>
+<video id="clip" src="media/beach.mp4" muted loop playsinline preload="auto" style="position:fixed;left:-9999px;width:16px;height:9px"></video>
+<script type="module">
+// Demo of Desk Reader with made-up mail: the extension's own view and video viewer, driven by a small
+// stand-in for the controller (no Threads page behind it). ?lang=en|zh, #dark for the dark theme.
+const q = new URLSearchParams(location.search);
+const lang = q.get('lang') === 'en' ? 'en' : 'zh';
+const locale = lang === 'en' ? 'en-US' : 'zh-TW';
+const msgs = await (await fetch(`../../_locales/${lang === 'en' ? 'en' : 'zh_TW'}/messages.json`)).json();
+const t = (k, ...s) => { let m = msgs[k]?.message ?? k; s.forEach((v, i) => { m = m.split('$' + (i + 1)).join(v); }); return m; };
+const { createView } = await import('../../src/content/view.js');
+const { createVideoViewer } = await import('../../src/content/video-viewer.js');
+const { splitText } = await import('../../src/content/mail.js');
+
+const host = document.createElement('div');
+host.style.cssText = 'position:fixed;inset:0;z-index:10';
+host.dataset.theme = location.hash.includes('dark') ? 'dark' : 'light';
+document.body.append(host);
+const root = host.attachShadow({ mode: 'open' });
+const css = document.createElement('link');
+css.rel = 'stylesheet';
+css.href = '../../src/content/view.css';
+await new Promise(r => { css.onload = r; css.onerror = r; root.append(css); });
+
+const now = Math.floor(Date.now() / 1000);
+const H = 3600, D = 86400;
+const L = (zh, en) => (lang === 'en' ? en : zh);
+const img = n => `media/${n}.jpg`;
+let seq = 0;
+const reply = (author, ago, text) => ({ id: `R${seq++}`, author, time: now - ago, text, images: [], videos: 0 });
+const post = (folder, from, ago, text, { images = [], videos = 0, replies = [], liked = false, read = false } = {}) => {
+  const { subject, preview } = splitText(text);
+  return { id: `P${seq++}`, postId: `P${seq}`, folder, from, handle: from, time: now - ago, subject, preview, body: text, links: [], images, videos, liked, read, replies };
+};
+
+const data = {
+  inbox: [
+    post('inbox', 'coffee.lab', 0.4 * H, L('週末試了新的衣索比亞豆子\n花香很明顯，尾韻有一點莓果的酸。拉花終於拉出一顆像樣的愛心了，紀念一下。', 'Tried a new Ethiopian bean this weekend\nFloral, with a little berry at the end. Finally poured a latte heart that looks like a heart.'), {
+      images: [img('coffee')], replies: [
+        reply('mia.reads', 0.3 * H, L('看起來好好喝！是哪一家的豆子？', 'Looks so good! Which roaster?')),
+        reply('coffee.lab', 0.25 * H, L('附近一間小烘豆店，下次帶你去', 'A tiny roaster near me, I will take you next time')),
+        reply('dev_tom', 0.1 * H, L('拉花進步好多', 'Your latte art got so much better')),
+      ] }),
+    post('inbox', 'travel.kai', 1.5 * H, L('昨天傍晚的海\n浪聲大到可以把一整週的煩惱都蓋掉。', 'The sea last evening\nThe waves were loud enough to drown out a whole week.'), {
+      videos: 1, replies: [reply('plant.home', 1.2 * H, L('好想去海邊', 'I need a beach day'))] }),
+    post('inbox', 'cat.daily', 3 * H, L('今天的主子\n曬太陽曬到睡著，叫都叫不醒。', 'Today\'s boss\nFell asleep in the sun and will not wake up.'), {
+      images: [img('cat')], liked: true, replies: [
+        reply('mia.reads', 2.8 * H, L('橘貓的標準姿勢', 'Classic orange cat pose')),
+        reply('coffee.lab', 2.5 * H, L('好想摸', 'Want to pet')),
+      ] }),
+    post('inbox', 'dev_tom', 5 * H, L('寫 code 寫到忘記吃午餐\n還好早上有帶便當，玉子燒是自己煎的。', 'Coded right through lunch\nGood thing I packed a bento. Made the tamagoyaki myself.'), {
+      images: [img('bento')], read: true, replies: [reply('cat.daily', 4 * H, L('玉子燒好漂亮', 'That tamagoyaki is perfect'))] }),
+    post('inbox', 'mia.reads', 1 * D + 2 * H, L('這個月讀完的三本書\n一本推理、一本散文、一本講習慣的。散文那本最喜歡，睡前讀剛好。', 'Three books I finished this month\nA mystery, an essay collection and one about habits. The essays were my favourite, perfect before bed.'), {
+      read: true, replies: [reply('travel.kai', 1 * D, L('求書名', 'Titles please'))] }),
+    post('inbox', 'travel.kai', 1 * D + 6 * H, L('清晨的稜線\n四點起床爬上來，值得。', 'Ridge line at sunrise\nUp at 4 a.m. to get here. Worth it.'), {
+      images: [img('mountain2')], read: true }),
+    post('inbox', 'design.notes', 2 * D + 3 * H, L('介面設計小技巧：留白比你想的還重要\n畫面看起來很擠的時候，先別縮小字，試著把間距加大。', 'A small UI tip: white space matters more than you think\nWhen a screen feels crowded, try more spacing before smaller text.'), { read: true }),
+    post('inbox', 'plant.home', 3 * D + 1 * H, L('窗邊那盆終於冒新葉了\n換了盆之後長得好快。', 'The plant by the window finally has a new leaf\nIt has grown so fast since I repotted it.'), { read: true }),
+  ],
+  following: [
+    post('following', 'mia.reads', 2 * H, L('今天在書店待了一下午', 'Spent the whole afternoon at the bookshop'), { replies: [] }),
+    post('following', 'coffee.lab', 6 * H, L('明天開始試新的烘焙度', 'Trying a new roast level tomorrow'), { read: true }),
+    post('following', 'travel.kai', 1 * D, L('下一站想去哪裡？', 'Where should I go next?'), { read: true }),
+  ],
+  activity: [
+    post('activity', 'mia.reads', 1 * H, L('回覆了你：拉花進步好多', 'replied: Your latte art got so much better')),
+    post('activity', 'dev_tom', 4 * H, L('和其他 12 人說你的貼文讚', 'and 12 others liked your post'), { read: true }),
+  ],
+  sent: [
+    post('sent', 'me.desk', 1 * D, L('今天的午餐是便當', 'Bento for lunch today'), { read: true }),
+  ],
+};
+
+const state = { folder: 'inbox', selectedId: null, filter: 'all', open: null, compose: null, thread: null, scrollToSelected: false };
+const mails = () => data[state.folder];
+const selected = () => mails().find(m => m.id === state.selectedId) || null;
+const shown = () => mails().filter(m => state.filter === 'all' || !m.read || m.id === state.selectedId).sort((a, b) => b.time - a.time);
+const later = (fn, ms) => setTimeout(fn, ms);
+// The headless browser used for recording does not repaint what shows through the mail view's hole,
+// so the clip is painted into a canvas laid over the hole itself (same place, same look); the viewer
+// only needs an element with a box and pause().
+const under = document.getElementById('under');
+const clip = document.getElementById('clip');
+const paint = under.querySelector('canvas').getContext('2d');
+under.pause = () => { clip.pause(); under.style.display = 'none'; };
+(function draw() { if (clip.readyState >= 2) paint.drawImage(clip, 0, 0, 960, 540); requestAnimationFrame(draw); })();
+
+function render() {
+  const mail = selected();
+  const unread = data.inbox.filter(m => !m.read).length;
+  document.title = unread ? t('tabTitleUnread', String(unread)) : t('tabTitle');
+  view.render({
+    theme: host.dataset.theme, locale, filter: state.filter, folder: state.folder,
+    folders: ['inbox', 'following', 'activity', 'sent'].map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
+    mails: shown().map(m => ({ ...m, unread: !m.read })),
+    selectedId: state.selectedId,
+    reading: mail ? { mail, thread: state.thread, open: state.open, compose: state.compose } : null,
+    unread: mails().filter(m => !m.read).length, skipped: 0, failed: false, scrollToSelected: state.scrollToSelected,
+  });
+  state.scrollToSelected = false;
+}
+
+function closeAttachment() {
+  state.open = null;
+  viewer.close();
+}
+
+function select(id) {
+  const mail = mails().find(m => m.id === id);
+  if (!mail) return;
+  mail.read = true;
+  state.selectedId = id;
+  state.compose = null;
+  closeAttachment();
+  const thread = { id, status: 'loading', replies: [] };
+  state.thread = thread;
+  later(() => {
+    if (state.thread !== thread) return;
+    thread.status = 'ok';
+    thread.replies = [...mail.replies];
+    render();
+  }, 600);
+  render();
+}
+
+const view = createView(root, {
+  t,
+  onFolder(f) { state.folder = f; state.selectedId = null; state.thread = null; state.compose = null; closeAttachment(); render(); },
+  onSelect: select,
+  onNearBottom() {},
+  onToggleAttachment(key) {
+    const mail = selected();
+    if (!mail) return;
+    if (state.open === key) { closeAttachment(); render(); return; }
+    closeAttachment();
+    state.open = key;
+    if (key.startsWith('video')) {
+      clip.currentTime = 0;
+      clip.play();
+      under.style.display = 'block';
+      viewer.show(`${key}.mp4`, () => (clip.readyState >= 2 ? under : null));
+    }
+    render();
+  },
+  onOpenOriginal() {},
+  onCloseViewer() { closeAttachment(); render(); },
+  onTheme() { host.dataset.theme = { auto: 'light', light: 'dark', dark: 'auto' }[host.dataset.theme] || 'light'; render(); },
+  onFilter(f) { state.filter = f; render(); },
+  onFlag() { const m = selected(); if (m) { m.liked = !m.liked; render(); } },
+  onReplyStart(to, handle) { state.compose = { to, handle, text: '', status: 'editing', error: null }; render(); },
+  onReplyText(text) { if (state.compose) state.compose.text = text; },
+  onReplyCancel() { state.compose = null; render(); },
+  onReplySend() {
+    const c = state.compose;
+    if (!c || !c.text.trim()) return;
+    c.status = 'sending';
+    render();
+    later(() => {
+      c.status = 'sent';
+      const text = c.text.trim();
+      c.text = '';
+      if (state.thread) state.thread.replies = [...state.thread.replies, { id: `R${seq++}`, author: 'me.desk', time: Math.floor(Date.now() / 1000), text, images: [], videos: 0 }];
+      render();
+      later(() => { if (state.compose === c) { state.compose = null; render(); } }, 2500);
+    }, 1200);
+  },
+});
+const viewer = createVideoViewer({ win: window, host, frame: view.frame });
+
+addEventListener('keydown', e => {
+  if (e.composedPath()[0]?.tagName === 'TEXTAREA') return;
+  if (e.key === 'Escape' && state.open) { closeAttachment(); render(); return; }
+  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const list = shown();
+  const at = list.findIndex(m => m.id === state.selectedId);
+  state.scrollToSelected = true;
+  select(list[Math.min(list.length - 1, Math.max(0, at + step))].id);
+});
+
+render();
+window.demoReady = true;
+</script></body></html>
