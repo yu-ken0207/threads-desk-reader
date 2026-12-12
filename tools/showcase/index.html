@@ -287,7 +287,8 @@ async function showFeed() {
       render();
       view.enter(id => feed.querySelector(`[data-post="${id}"]`)?.getBoundingClientRect() || null);
     } else {
-      playLeave(host, () => { host.style.display = 'none'; });
+      // Turned on again before the fade ends: the fade is cancelled and the view stays.
+      playLeave(host, () => { if (!on) host.style.display = 'none'; });
     }
   });
 }
