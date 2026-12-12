@@ -7,6 +7,7 @@
   "scripts": {
     "test": "vitest run",
     "media:demo": "node tools/showcase/record.mjs",
+    "media:intro": "node tools/showcase/intro.mjs",
     "media:install": "node tools/showcase/install-shots.mjs",
     "media:store": "node tools/showcase/store-images.mjs",
     "pack": "node tools/pack.mjs"

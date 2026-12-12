@@ -6,9 +6,9 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 **English** | [繁體中文](README.zh-TW.md)
 
-![Desk Reader demo: opening mail, viewing a photo, liking, replying, playing a video, switching to dark mode and to the web mail layout](docs/en/demo.gif)
+![One click on the toolbar button and the posts in the feed shrink, one by one, into a mail list; a mail is opened, and one more click brings the feed back](docs/en/intro.gif)
 
-([Download the full-quality demo video, MP4](docs/en/demo.mp4). All accounts, posts, coffee and cats in the demo are made up.)
+([Full-quality MP4](docs/en/intro.mp4), [vertical short video, MP4](docs/en/intro-vertical.mp4). The site, accounts, posts, coffee and cats in the video are made up.)
 
 ### 👉 [Download it free](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip), then follow [8 simple steps](#install-step-by-step). About 3 minutes.
 
@@ -45,6 +45,10 @@ Threads still runs underneath. Desk Reader just puts it in a suit, scrolls the p
 - In the library, when the person next to you keeps glancing at your screen.
 
 ## Features
+
+![Desk Reader demo: opening mail, viewing a photo, liking, replying, playing a video, switching to dark mode and to the web mail layout](docs/en/demo.gif)
+
+([Download the full-quality demo video, MP4](docs/en/demo.mp4))
 
 | | |
 |---|---|
@@ -148,7 +152,7 @@ Open https://www.threads.com/ and sign in (if it's already open, press F5 to rel
 - In the web mail layout a mail opens full page; click ← at the top left or press Esc to go back to the list.
 
 **Back to plain Threads for a moment**
-- Click the blue envelope button in the toolbar. The mail view goes away and the button shows "OFF". Click again to bring it back.
+- Click the blue envelope button in the toolbar. The mail view goes away and the button shows "OFF". Click again to bring it back: the posts on screen shrink, one by one, into mail. With reduced motion turned on in your computer's settings, it switches without the animation.
 
 ## Update, turn off, remove
 

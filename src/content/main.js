@@ -12,6 +12,7 @@ import { createView } from './view.js';
 import { createVideoViewer } from './video-viewer.js';
 import { bossMails } from './boss.js';
 import { typingIn } from './keys.js';
+import { playLeave } from './enter.js';
 
 const SCAN_DELAY = 300; // ms after the last page change before reading it, project-defined
 const NO_REPLY_WAIT = 2000; // ms with the post shown and no reply before saying "no replies", project-defined
@@ -525,6 +526,13 @@ function createController(root, host, onDead) {
 
   return {
     refresh: render,
+    // Posts on the page become the rows of the list.
+    enter() {
+      view.enter(id => {
+        const card = id ? cardById(document, id) : null;
+        return card ? card.getBoundingClientRect() : null;
+      });
+    },
     stop() {
       observer.disconnect();
       clearTimeout(pending);
@@ -538,7 +546,7 @@ function createController(root, host, onDead) {
   };
 }
 
-async function mount(theme, look) {
+async function mount(theme, look, animate = false) {
   const host = document.createElement('div');
   host.dataset.theme = theme;
   host.dataset.look = look;
@@ -561,8 +569,15 @@ async function mount(theme, look) {
     host.remove();
   };
   ctl = createController(root, host, unmount);
+  if (animate) ctl.enter();
   return {
     unmount,
+    // Turned off: the view fades, then goes.
+    leave() {
+      if (ctl) ctl.stop();
+      ctl = null;
+      playLeave(host, () => host.remove());
+    },
     setTheme(value) {
       host.dataset.theme = value;
       if (ctl) ctl.refresh();
@@ -589,11 +604,12 @@ export async function start(cover) {
     if (!changes.enabled) return;
     const on = changes.enabled.newValue !== false;
     if (!on && app) {
-      app.unmount();
+      app.leave();
       app = null;
     } else if (on && !app) {
       const { theme: now = 'auto', look: nowLook = 'desk' } = await chrome.storage.local.get(['theme', 'look']);
-      app = await mount(now, nowLook);
+      // The way in plays only in the tab in front, where the button was pressed.
+      app = await mount(now, nowLook, document.visibilityState === 'visible');
     }
   });
 }

@@ -2,6 +2,7 @@
 // Only draws: every decision comes from main.js through render(model). Two looks: 'desk' follows common
 // desktop mail apps, 'web' common web mail (one list, a mail opens over it); no product's name, logo,
 // colours or icons are used.
+import { playEnter } from './enter.js';
 import { listTime, fullTime, attachments, dateGroup, weekdayLong, senderName, plain } from './mail.js';
 
 const NEAR_BOTTOM = 300; // px from the end of the list that asks for more mail, project-defined
@@ -199,6 +200,7 @@ export function createView(root, {
       }
       out.push(h('div', {
         class: ['row', m.unread ? 'unread' : '', m.id === model.selectedId ? 'selected' : ''].join(' ').trim(),
+        'data-post': m.postId || null,
         onclick: () => onSelect(m.id),
       },
       h('div', { class: 'row-top' }, h('span', { class: 'from' }, plain(m.from)),
@@ -365,6 +367,17 @@ export function createView(root, {
       bossShown = boss;
     },
     frame,
+    // Turned on from the toolbar: play the way in (rectOf(postId) gives a post's place on the page).
+    enter(rectOf) {
+      const top = app.querySelector('.top');
+      return playEnter({
+        app, top,
+        fade: [app.querySelector('.menu'), app.querySelector('.status')],
+        side: [app.querySelector('.rail'), folders],
+        list: listSection, reader,
+        rows: [...rows.querySelectorAll('.row')],
+      }, rectOf);
+    },
     askDiscard() {
       discardAsk.hidden = false;
     },

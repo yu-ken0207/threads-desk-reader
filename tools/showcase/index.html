@@ -9,7 +9,8 @@
 <script type="module">
 // Demo of Desk Reader with made-up mail: the extension's own view and video viewer, driven by a small
 // stand-in for the controller (no Threads page behind it). ?lang=en|zh, ?at=HH:MM, #dark for the dark theme,
-// #web for the web mail look (both: #dark-web).
+// #web for the web mail look (both: #dark-web). ?intro starts on a made-up social feed under a stand-in
+// browser toolbar: its extension button turns the mail view on and off, with the extension's way in and out.
 const q = new URLSearchParams(location.search);
 const lang = q.get('lang') === 'en' ? 'en' : 'zh';
 const locale = lang === 'en' ? 'en-US' : 'zh-TW';
@@ -19,6 +20,8 @@ const { createView } = await import('../../src/content/view.js');
 const { createVideoViewer } = await import('../../src/content/video-viewer.js');
 const { splitText, senderName } = await import('../../src/content/mail.js');
 const { bossMails } = await import('../../src/content/boss.js');
+const { playLeave } = await import('../../src/content/enter.js');
+const intro = q.has('intro');
 
 const host = document.createElement('div');
 host.style.cssText = 'position:fixed;inset:0;z-index:10';
@@ -229,5 +232,63 @@ addEventListener('keydown', e => {
 });
 
 render();
+if (intro) await showFeed();
 window.demoReady = true;
+
+// The feed: the first inbox posts as plain social posts (no product's look or logo), and a toolbar.
+async function showFeed() {
+  const BAR = 44;
+  const style = document.createElement('style');
+  style.textContent = `
+    body { font: 15px/1.5 "Segoe UI", system-ui, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; color: #111; background: #fafafa; }
+    #bar { position: fixed; left: 0; right: 0; top: 0; height: ${BAR}px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #dee1e6; z-index: 30; color: #5f6368; font-size: 13px; }
+    #bar .nav { letter-spacing: 10px; font-size: 15px; }
+    #bar .url { flex: 1; height: 30px; border-radius: 15px; background: #fff; display: flex; align-items: center; padding: 0 14px; color: #3c4043; }
+    #ext { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+    #ext img { width: 20px; height: 20px; }
+    #feed { position: absolute; top: ${BAR}px; left: 0; right: 0; padding: 18px 0 60px; }
+    .post { width: 560px; margin: 0 auto 14px; background: #fff; border: 1px solid #e3e3e3; border-radius: 14px; padding: 14px 18px; }
+    .who { display: flex; align-items: center; gap: 10px; }
+    .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 14px; }
+    .name { font-weight: 600; } .ago { color: #8a8a8a; font-size: 13px; }
+    .text { margin: 8px 0 0 46px; white-space: pre-line; }
+    .pic { display: block; margin: 10px 0 0 46px; width: 300px; height: 190px; object-fit: cover; border-radius: 10px; }
+    .acts { margin: 8px 0 0 46px; color: #8a8a8a; font-size: 13px; letter-spacing: 18px; }`;
+  document.head.append(style);
+  const bar = document.createElement('div');
+  bar.id = 'bar';
+  bar.innerHTML = '<span class="nav">←→↻</span><span class="url">social.example</span><button id="ext"><img src="../../icons/icon32.png" alt=""></button>';
+  const feed = document.createElement('div');
+  feed.id = 'feed';
+  const colours = ['#c2410c', '#0f766e', '#7c3aed', '#be185d', '#1d4ed8'];
+  const ago = s => { const h = Math.round((now - s) / H); return h < 24 ? L(`${Math.max(1, h)} 小時`, `${Math.max(1, h)}h`) : L(`${Math.round(h / 24)} 天`, `${Math.round(h / 24)}d`); };
+  for (const [i, m] of data.inbox.slice(0, 5).entries()) {
+    const el = document.createElement('div');
+    el.className = 'post';
+    el.dataset.post = m.postId;
+    el.innerHTML = `<div class="who"><span class="av" style="background:${colours[i]}">${m.from[0]}</span><span class="name"></span><span class="ago">${ago(m.time)}</span></div>
+      <div class="text"></div>${m.images[0] ? `<img class="pic" src="${m.images[0]}" alt="">` : ''}<div class="acts">♡ ○ ⇄ ↗</div>`;
+    el.querySelector('.name').textContent = m.handle;
+    el.querySelector('.text').textContent = m.body;
+    feed.append(el);
+  }
+  document.body.append(bar, feed);
+  // The view sits under the toolbar, as the extension's sits in the page; transform makes it the box
+  // its fixed parts are placed in.
+  host.style.cssText = `position:fixed;left:0;right:0;bottom:0;top:${BAR}px;z-index:10;transform:translateZ(0);display:none`;
+  await Promise.all([...feed.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  let on = false;
+  bar.querySelector('#ext').addEventListener('click', () => {
+    on = !on;
+    if (on) {
+      for (const a of host.getAnimations()) a.cancel();
+      host.style.pointerEvents = '';
+      host.style.display = '';
+      render();
+      view.enter(id => feed.querySelector(`[data-post="${id}"]`)?.getBoundingClientRect() || null);
+    } else {
+      playLeave(host, () => { host.style.display = 'none'; });
+    }
+  });
+}
 </script></body></html>

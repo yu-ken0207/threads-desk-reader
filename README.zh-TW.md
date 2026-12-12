@@ -6,9 +6,9 @@
 
 [English](README.md) | **繁體中文**
 
-![Desk Reader 操作示範：點開郵件、看照片、按讚、回覆、看影片、切換深色模式和網頁信箱版面](docs/zh/demo.gif)
+![按一下工具列的按鈕，動態上的貼文一則則縮成郵件清單；點開一封信，再按一下又變回動態](docs/zh/intro.gif)
 
-（[下載高畫質示範影片 MP4](docs/zh/demo.mp4)。示範裡的帳號、貼文、咖啡和貓都是虛構的。）
+（[高畫質 MP4](docs/zh/intro.mp4)、[直式短影片 MP4](docs/zh/intro-vertical.mp4)。影片裡的網站、帳號、貼文、咖啡和貓都是虛構的。）
 
 ### 👉 [免費下載](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)，照著 [8 個步驟](#安裝教學一步一步)裝好，大約 3 分鐘
 
@@ -45,6 +45,10 @@ Desk Reader 是一個 Chrome 擴充功能。裝好之後打開 Threads 網頁版
 - 圖書館裡，隔壁的人一直往你的螢幕瞄。
 
 ## 功能一覽
+
+![Desk Reader 操作示範：點開郵件、看照片、按讚、回覆、看影片、切換深色模式和網頁信箱版面](docs/zh/demo.gif)
+
+（[下載高畫質示範影片 MP4](docs/zh/demo.mp4)）
 
 | | |
 |---|---|
@@ -148,7 +152,7 @@ chrome://extensions
 - 網頁信箱版面裡，點一封信會整頁打開，按左上角的 ← 或 Esc 回到清單。
 
 **暫時看回原本的 Threads**
-- 按工具列上的藍色信封按鈕，郵件畫面就會關掉，按鈕上會顯示「關」。再按一次打開。
+- 按工具列上的藍色信封按鈕，郵件畫面就會關掉，按鈕上會顯示「關」。再按一次打開，畫面上的貼文會一則則縮成郵件。電腦設定成「減少動態效果」時，會直接切換，不播動畫。
 
 ## 更新、關閉、移除
 

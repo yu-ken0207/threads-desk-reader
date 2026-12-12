@@ -229,6 +229,10 @@ button { font: inherit; color: inherit; }
 .back:hover { background: var(--hover); }
 .web .reader > :not(.r-bar) { max-width: 960px; }
 
+/* The way in: a post on its way to its row (enter.js moves it). */
+.ghost { position: fixed; z-index: 3; overflow: hidden; background: var(--bg); border: 1px solid var(--line); pointer-events: none; }
+.ghost .row { border-bottom: 0; }
+
 /* Desktop mail app on a narrow window: smaller panes, then no icon rail (it is only for the look). */
 @media (max-width: 1279px) {
   .desk .main { grid-template-columns: 52px 180px 340px minmax(0, 1fr); }
