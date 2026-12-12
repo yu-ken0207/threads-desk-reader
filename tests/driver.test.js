@@ -68,6 +68,14 @@ describe('driver', () => {
     await d.toFolder('sent');
     expect(win.location.pathname).toBe('/@me');
   });
+  it('tells the page it is leaving a folder before clicking the next one', async () => {
+    const { win, doc } = fakeThreads();
+    const left = [];
+    const d = createDriver({ doc, win, me: () => 'me', onLeave: () => left.push(win.location.pathname) });
+    await d.toFolder('activity');
+    await d.toFolder('activity');
+    expect(left).toEqual(['/']);
+  });
   it('a newer request replaces the one running', async () => {
     const { win, doc } = fakeThreads();
     const d = createDriver({ doc, win, me: () => 'me' });

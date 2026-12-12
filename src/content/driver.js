@@ -16,7 +16,8 @@ const FOLLOWING = 4; // Node.DOCUMENT_POSITION_FOLLOWING (no Node global in test
 
 export class Superseded extends Error {}
 
-export function createDriver({ doc, win, me }) {
+// onLeave runs just before a folder link is clicked, while the page still shows the folder being left.
+export function createDriver({ doc, win, me, onLeave = () => {} }) {
   let running = false;
   let next = null;
   let generation = 0;
@@ -52,6 +53,7 @@ export function createDriver({ doc, win, me }) {
     const href = folderHref(folder, me());
     const link = href && navLink(doc, href);
     if (!link) throw new Error(`no-link:${folder}`);
+    onLeave();
     link.click();
     if (await waitFor(() => folderOfPath(path(), me()) === folder, WAIT, gen) === null) throw new Error(`no-page:${folder}`);
   }

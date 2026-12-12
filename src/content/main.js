@@ -28,7 +28,11 @@ function createController(root, host, onDead) {
   const mailbox = createMailbox(mergeMail);
   let me = null;
   const getMe = () => me || (me = myHandle(document));
-  const driver = createDriver({ doc: document, win: window, me: getMe });
+  // Threads changes the address before it swaps the page, so for a moment the next folder's address
+  // shows the cards of the folder just left. Those cards are not read into the next folder.
+  let leftCards = new WeakSet();
+  const markLeft = () => { leftCards = new WeakSet(topLevelCards(document)); };
+  const driver = createDriver({ doc: document, win: window, me: getMe, onLeave: markLeft });
   const tab = createTabLook(document);
   const timers = new Set();
   const later = (fn, ms) => {
@@ -301,6 +305,7 @@ function createController(root, host, onDead) {
   function readFolder(folder) {
     const mails = [];
     for (const card of topLevelCards(document)) {
+      if (leftCards.has(card)) continue;
       const y = card.getBoundingClientRect().top + scrollY;
       if (folder === 'activity') {
         const item = readActivity(card);
