@@ -11,6 +11,7 @@ import { createTabLook } from './tab-look.js';
 import { createView } from './view.js';
 import { createVideoViewer } from './video-viewer.js';
 import { bossMails } from './boss.js';
+import { typingIn } from './keys.js';
 
 const SCAN_DELAY = 300; // ms after the last page change before reading it, project-defined
 const NO_REPLY_WAIT = 2000; // ms with the post shown and no reply before saying "no replies", project-defined
@@ -424,8 +425,7 @@ function createController(root, host, onDead) {
   // Up/down or j/k move through the list; ` (the key under Esc) is the boss key.
   function onKey(e) {
     // Typing a reply: the keys are text, not list moves.
-    const target = e.composedPath()[0];
-    if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
+    if (typingIn(e, root)) return;
     // By the key's place, not its letter: with a Chinese input method on it may not type `.
     if (e.code === 'Backquote' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
       e.preventDefault();
