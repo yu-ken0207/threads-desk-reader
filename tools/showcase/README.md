@@ -25,14 +25,14 @@ npm run media:store -- en
 ```
 
 `media:demo` clicks through the demo page and writes `docs/<lang>/demo.mp4`, `demo.gif` and the feature
-screenshots (`overview`, `photo`, `reply`, `video`, `boss`, `dark`). `media:install` opens `chrome://extensions`
+screenshots (`overview`, `photo`, `reply`, `video`, `boss`, `dark`, `web`). `media:install` opens `chrome://extensions`
 and writes `install-devmode.png`, `install-load.png` and `install-done.png` with the button to press
 outlined and numbered. `media:store` writes the store images to `docs/store/` (five 1280 × 800
 screenshots and a 440 × 280 promo tile per language, and a 300 × 300 logo); see
 `docs/store-listing.md`. Raw frames go to `tools/showcase/out/`, which git ignores.
 
 To preview the demo page by itself, serve the repo folder (for example `npx http-server .`) and open
-`/tools/showcase/index.html?lang=en`. Add `&at=16:30` to set the clock, `#dark` for the dark theme;
-the ` key shows the boss screen.
+`/tools/showcase/index.html?lang=en`. Add `&at=16:30` to set the clock, `#dark` for the dark theme,
+`#web` for the web mail layout (both: `#dark-web`); the ` key shows the boss screen.
 
 If the mail view's class names change, update the selectors in `record.mjs`.

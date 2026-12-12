@@ -54,10 +54,12 @@ try {
   await page.locator('.card', { hasText: 'image1.jpg' }).click();
   await wait(1000);
   await page.screenshot({ path: raw('4-attachment') });
+  // The web mail look: the list, one line a mail.
   await page.locator('.theme').click();
-  await row('Cat Daily').click();
-  await wait(1200);
-  await page.screenshot({ path: raw('5-dark') });
+  await page.locator('.opt', { hasText: t('look_web') }).click();
+  await page.locator('.back').click();
+  await wait(800);
+  await page.screenshot({ path: raw('5-web-mail') });
   await page.close();
 
   // Small promo tile, 440 x 280.
@@ -89,7 +91,7 @@ try {
 }
 
 // Without metadata, like the README pictures.
-for (const name of ['1-inbox', '2-boss-key', '3-reply', '4-attachment', '5-dark', 'promo-small']) {
+for (const name of ['1-inbox', '2-boss-key', '3-reply', '4-attachment', '5-web-mail', 'promo-small']) {
   ffmpeg('-i', raw(name), '-map_metadata', '-1', path.join(docs, lang, `${name}.png`));
 }
 ffmpeg('-i', raw('logo-300'), '-map_metadata', '-1', path.join(docs, 'logo-300.png'));

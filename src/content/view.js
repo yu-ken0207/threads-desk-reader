@@ -1,6 +1,7 @@
 // The mail view, drawn inside a shadow root so Threads' styles and ours never meet.
-// Only draws: every decision comes from main.js through render(model). The layout follows common
-// desktop mail apps; no product's name, logo or icons are used.
+// Only draws: every decision comes from main.js through render(model). Two looks: 'desk' follows common
+// desktop mail apps, 'web' common web mail (one list, a mail opens over it); no product's name, logo,
+// colours or icons are used.
 import { listTime, fullTime, attachments, dateGroup, weekdayLong, senderName, plain } from './mail.js';
 
 const NEAR_BOTTOM = 300; // px from the end of the list that asks for more mail, project-defined
@@ -44,6 +45,7 @@ const ICON = {
   image: 'M4 5h16v14H4zm0 11l5-5 4 4 2-2 5 5M15 9h.01',
   video: 'M4 6h12v12H4zm12 4l5-3v10l-5-3',
   flag: 'M5 21V4m0 0h12l-2.5 4.5L17 13H5',
+  back: 'M20 12H5m6-6l-6 6 6 6',
 };
 const icon = (name, cls = 'icon') => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -57,31 +59,48 @@ const icon = (name, cls = 'icon') => {
 
 export function createView(root, {
   t, onFolder, onSelect, onNearBottom, onToggleAttachment, onOpenOriginal, onCloseViewer, onTheme, onFilter,
-  onFlag, onReplyStart, onReplyText, onReplyCancel, onReplySend,
+  onFlag, onReplyStart, onReplyText, onReplyCancel, onReplySend, onLook = () => {}, onBack = () => {},
 }) {
   const folders = h('nav', { class: 'folders' });
   const listTabs = h('div', { class: 'list-tabs' });
   const rows = h('div', { class: 'rows' });
   const reader = h('article', { class: 'reader' });
   const statusLeft = h('span');
-  const themeBtn = h('button', { class: 'theme', onclick: onTheme });
+  // The button shows the current colours and opens the display choices: look and colours.
+  const settings = h('div', { class: 'settings', hidden: true });
+  const themeBtn = h('button', { class: 'theme', onclick: () => { settings.hidden = !settings.hidden; } });
   const deco = (name, title) => h('span', { class: 'deco', title: title || null }, icon(name));
   // The menu words, the left rail and most action buttons are there for the look only; reply and the
   // flag (Threads' like) work.
-  root.append(h('div', { class: 'app' },
+  const listSection = h('section', { class: 'list' }, listTabs, rows);
+  const app = h('div', { class: 'app' },
     h('header', { class: 'top' },
-      h('span', { class: 'brand' }, icon('mail', 'icon brand-icon')),
+      h('span', { class: 'brand' }, icon('mail', 'icon brand-icon'), h('span', { class: 'brand-name' }, t('webBrand'))),
       deco('sync'), deco('undo'),
       h('label', { class: 'search' }, icon('search'), h('input', { placeholder: t('search'), disabled: true })),
-      themeBtn),
+      h('span', { class: 'settings-wrap' }, themeBtn, settings)),
     h('div', { class: 'menu' }, ['menuFile', 'menuHome', 'menuSendReceive', 'menuFolder', 'menuView', 'menuHelp'].map(k => h('span', {}, t(k)))),
     h('div', { class: 'main' },
       h('div', { class: 'rail' }, ['mail', 'calendar', 'people', 'apps'].map((n, i) => h('span', { class: i === 0 ? 'rail-btn on' : 'rail-btn' }, icon(n)))),
       folders,
-      h('section', { class: 'list' }, listTabs, rows),
+      listSection,
       reader),
     h('footer', { class: 'status' }, statusLeft,
-      h('span', { class: 'status-right' }, h('span', {}, t('statusSynced')), h('span', {}, t('statusConnected')), h('span', {}, '100%')))));
+      h('span', { class: 'status-right' }, h('span', {}, t('statusSynced')), h('span', {}, t('statusConnected')), h('span', {}, '100%'))));
+  root.append(app);
+  // A click anywhere else closes the display choices.
+  root.addEventListener('click', e => {
+    if (!settings.hidden && !e.composedPath().some(n => n === settings || n === themeBtn)) settings.hidden = true;
+  });
+
+  function drawSettings(model) {
+    const group = (label, current, values, pick, name) => h('div', { class: 'set-group' },
+      h('div', { class: 'set-label' }, t(label)),
+      values.map(v => h('button', { class: v === current ? 'opt on' : 'opt', onclick: () => { settings.hidden = true; pick(v); } }, t(name(v)))));
+    settings.replaceChildren(
+      group('lookLabel', model.look, ['desk', 'web'], onLook, v => `look_${v}`),
+      group('themeLabel', model.theme, ['auto', 'light', 'dark'], onTheme, v => `theme_${v}`));
+  }
 
   // Preview window for a video (video-viewer.js cuts the hole inside it).
   const vTitle = h('span', { class: 'v-title' });
@@ -126,9 +145,15 @@ export function createView(root, {
       h('span', { class: 'folder-name' }, f.label), f.unread ? h('span', { class: 'count' }, f.unread) : null);
   }
 
-  // Favourites (inbox, sent) above the whole mailbox, as mail apps do.
+  // Favourites (inbox, sent) above the whole mailbox, as desktop mail apps do; web mail lists them once.
   function drawFolders(model) {
     const byId = id => model.folders.find(f => f.id === id);
+    if (model.look === 'web') {
+      folders.replaceChildren(
+        h('button', { class: 'compose', disabled: true }, icon('compose'), t('toolNew')),
+        ...model.folders.map(f => folderButton(f, model)));
+      return;
+    }
     folders.replaceChildren(
       h('button', { class: 'compose', disabled: true }, icon('compose'), t('toolNew')),
       h('div', { class: 'group' }, icon('chevron', 'icon caret'), t('favourites')),
@@ -241,7 +266,7 @@ export function createView(root, {
     const r = model.reading;
     const c = r && r.compose;
     const key = r ? JSON.stringify([r.mail.id, r.mail.body, r.mail.images, r.mail.videos, r.mail.liked, r.thread, r.open,
-      c ? [c.to, c.status, c.error] : null, model.locale]) : null;
+      c ? [c.to, c.status, c.error] : null, model.locale, model.look]) : null;
     if (key === readerKey) return;
     readerKey = key;
     if (!r) {
@@ -261,6 +286,7 @@ export function createView(root, {
     const typing = composeText && root.activeElement === composeText;
     const caret = typing ? [composeText.selectionStart, composeText.selectionEnd] : null;
     reader.replaceChildren(...[
+      model.look === 'web' ? h('div', { class: 'r-bar' }, h('button', { class: 'back', title: t('back'), onclick: onBack }, icon('back'))) : null,
       h('h1', { class: 'r-subject' }, m.subject || t('noSubject')),
       h('div', { class: 'r-meta' },
         h('span', { class: 'avatar' }, (m.handle || m.from).slice(0, 2).toUpperCase()),
@@ -290,14 +316,22 @@ export function createView(root, {
   // Where the lists were scrolled when the boss screen came up, put back when it goes.
   let bossShown = false;
   let scrolled = null;
+  // Web mail hides the list while a mail is open: where it was scrolled comes back with it.
+  let wasReading = false;
+  let listScroll = 0;
 
   return {
     render(model) {
       const boss = Boolean(model.boss);
       if (boss && !bossShown) scrolled = { rows: rows.scrollTop, reader: reader.scrollTop };
-      // The button shows the current choice; clicking moves to the next (system, light, dark).
+      const look = model.look === 'web' ? 'web' : 'desk';
+      const reading = look === 'web' && Boolean(model.reading);
+      if (reading && !wasReading) listScroll = rows.scrollTop;
+      app.className = ['app', look, reading ? 'reading' : ''].join(' ').trim();
       themeBtn.replaceChildren(icon(model.theme));
-      themeBtn.title = t(`theme_${model.theme}`);
+      themeBtn.title = t('displayChoices');
+      model = { ...model, look };
+      drawSettings(model);
       drawFolders(model);
       drawList(model);
       drawReader(model);
@@ -308,10 +342,14 @@ export function createView(root, {
         rows.scrollTop = scrolled.rows;
         reader.scrollTop = scrolled.reader;
       }
+      if (!reading && wasReading) rows.scrollTop = listScroll;
+      wasReading = reading;
       bossShown = boss;
     },
     frame,
     nearEnd() {
+      // A hidden list (web mail with a mail open) is not at its end.
+      if (rows.getClientRects().length === 0) return false;
       return rows.scrollHeight - rows.scrollTop - rows.clientHeight < NEAR_BOTTOM;
     },
   };

@@ -52,3 +52,46 @@ describe('list', () => {
     expect(root.querySelector('.reader .avatar').textContent).toBe('行政');
   });
 });
+
+describe('web mail look', () => {
+  it('an open mail takes the list\'s place, with a way back', () => {
+    const root = document.createElement('div');
+    let backs = 0;
+    const view = createView(root, { ...handlers, onBack: () => { backs += 1; } });
+    view.render({ ...model(mail()), look: 'web' });
+    expect(root.querySelector('.app').className).toBe('app web reading');
+    root.querySelector('.back').click();
+    expect(backs).toBe(1);
+    view.render({ ...model(mail()), look: 'web', reading: null, selectedId: null });
+    expect(root.querySelector('.app').className).toBe('app web');
+  });
+  it('lists each folder once and shows no buttons that do nothing beside the mail', () => {
+    const root = document.createElement('div');
+    createView(root, handlers).render({ ...model(mail()), look: 'web' });
+    expect([...root.querySelectorAll('.folder-name')].map(f => f.textContent)).toEqual(['inbox', 'following', 'activity', 'sent']);
+    expect(root.querySelector('.group')).toBe(null);
+  });
+  it('the desktop look has no back button', () => {
+    const root = document.createElement('div');
+    createView(root, handlers).render(model(mail()));
+    expect(root.querySelector('.app').className).toBe('app desk');
+    expect(root.querySelector('.back')).toBe(null);
+  });
+});
+
+describe('display choices', () => {
+  it('pick the look and the colours, and mark the current ones', () => {
+    const root = document.createElement('div');
+    const picked = [];
+    createView(root, { ...handlers, onLook: v => picked.push(['look', v]), onTheme: v => picked.push(['theme', v]) }).render({ ...model(mail()), look: 'web', theme: 'dark' });
+    expect(root.querySelector('.settings').hidden).toBe(true);
+    root.querySelector('.theme').click();
+    expect(root.querySelector('.settings').hidden).toBe(false);
+    expect([...root.querySelectorAll('.opt.on')].map(o => o.textContent)).toEqual(['look_web', 'theme_dark']);
+    [...root.querySelectorAll('.opt')].find(o => o.textContent === 'look_desk').click();
+    expect(root.querySelector('.settings').hidden).toBe(true);
+    root.querySelector('.theme').click();
+    [...root.querySelectorAll('.opt')].find(o => o.textContent === 'theme_light').click();
+    expect(picked).toEqual([['look', 'desk'], ['theme', 'light']]);
+  });
+});

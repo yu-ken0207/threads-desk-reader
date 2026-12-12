@@ -14,6 +14,7 @@ describe('locales', () => {
     const used = new Set([...code.matchAll(/\bt\('([A-Za-z_]+)'/g), ...code.matchAll(/getMessage\('([A-Za-z_]+)'/g)].map(m => m[1]));
     for (const f of ['inbox', 'following', 'activity', 'sent']) used.add(`folder_${f}`);
     for (const m of ['auto', 'light', 'dark']) used.add(`theme_${m}`);
+    for (const m of ['desk', 'web']) used.add(`look_${m}`);
     for (const k of ['filter_all', 'filter_unread', 'group_today', 'group_yesterday', 'group_lastWeek', 'group_older', 'kind_image', 'kind_video']) used.add(k);
     for (const k of used) expect(en, k).toHaveProperty(k);
   });

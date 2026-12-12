@@ -101,6 +101,29 @@ function createController(root, host, onDead) {
     if (!(e instanceof Superseded)) console.debug('desk-reader:', e.message);
   };
 
+  function toFolder(folder) {
+    state.compose = null;
+    state.folder = folder;
+    state.folderSince = Date.now();
+    state.selectedId = null;
+    state.thread = null;
+    closeAttachment();
+    driver.toFolder(folder).catch(ignore);
+    later(render, FOLDER_WAIT + 100);
+    render();
+  }
+
+  // Web mail: from an open mail back to the list it came from.
+  function back() {
+    if (state.boss) {
+      state.bossId = null;
+      render();
+      return;
+    }
+    if (sending() || !state.selectedId) return;
+    toFolder(state.folder);
+  }
+
   function closeAttachment() {
     state.open = null;
     viewer.close();
@@ -159,16 +182,9 @@ function createController(root, host, onDead) {
     t,
     onFolder(folder) {
       if (sending() || state.boss) return;
-      state.compose = null;
-      state.folder = folder;
-      state.folderSince = Date.now();
-      state.selectedId = null;
-      state.thread = null;
-      closeAttachment();
-      driver.toFolder(folder).catch(ignore);
-      later(render, FOLDER_WAIT + 100);
-      render();
+      toFolder(folder);
     },
+    onBack: back,
     onSelect(id) {
       if (!state.boss) {
         select(id);
@@ -284,9 +300,11 @@ function createController(root, host, onDead) {
       state.filter = filter;
       render();
     },
-    onTheme() {
-      const next = { auto: 'light', light: 'dark', dark: 'auto' }[host.dataset.theme] || 'auto';
-      chrome.storage.local.set({ theme: next });
+    onTheme(theme) {
+      chrome.storage.local.set({ theme });
+    },
+    onLook(look) {
+      chrome.storage.local.set({ look });
     },
     onCloseViewer() {
       closeAttachment();
@@ -377,13 +395,14 @@ function createController(root, host, onDead) {
     view.render({
       boss: true,
       theme: host.dataset.theme || 'auto',
+      look: host.dataset.look || 'desk',
       locale: chrome.i18n.getUILanguage(),
       filter: 'all',
       folder: 'inbox',
       folders: FOLDERS.map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
       mails,
       selectedId: state.bossId,
-      reading: { mail, thread: null, open: null, compose: null },
+      reading: mail ? { mail, thread: null, open: null, compose: null } : null,
       unread,
       skipped: 0,
       failed: false,
@@ -405,6 +424,7 @@ function createController(root, host, onDead) {
     view.render({
       boss: false,
       theme: host.dataset.theme || 'auto',
+      look: host.dataset.look || 'desk',
       locale: chrome.i18n.getUILanguage(),
       filter: state.filter,
       folder: state.folder,
@@ -431,6 +451,14 @@ function createController(root, host, onDead) {
       e.preventDefault();
       e.stopPropagation();
       toggleBoss();
+      return;
+    }
+    const web = host.dataset.look === 'web';
+    if (e.key === 'Escape' && web && !state.open && (state.boss ? state.bossId : state.selectedId)
+      && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      back();
       return;
     }
     if (state.boss) {
@@ -505,9 +533,10 @@ function createController(root, host, onDead) {
   };
 }
 
-async function mount(theme) {
+async function mount(theme, look) {
   const host = document.createElement('div');
   host.dataset.theme = theme;
+  host.dataset.look = look;
   host.style.cssText = 'position:fixed;inset:0;z-index:2147483647';
   const root = host.attachShadow({ mode: 'closed' });
   const css = document.createElement('link');
@@ -533,27 +562,33 @@ async function mount(theme) {
       host.dataset.theme = value;
       if (ctl) ctl.refresh();
     },
+    setLook(value) {
+      host.dataset.look = value;
+      if (ctl) ctl.refresh();
+    },
   };
 }
 
 export async function start(cover) {
   if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
-  const { enabled = true, theme = 'auto' } = await chrome.storage.local.get(['enabled', 'theme']);
-  let app = enabled ? await mount(theme) : null;
+  const { enabled = true, theme = 'auto', look = 'desk' } = await chrome.storage.local.get(['enabled', 'theme', 'look']);
+  let app = enabled ? await mount(theme, look) : null;
   cover.remove();
   // The toolbar button and "open in the original page" switch it.
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area !== 'local' || !alive()) return;
     // Light, dark or following the system, the same in every Threads tab.
     if (changes.theme && app) app.setTheme(changes.theme.newValue || 'auto');
+    // Desk mail app or web mail, the same in every Threads tab.
+    if (changes.look && app) app.setLook(changes.look.newValue || 'desk');
     if (!changes.enabled) return;
     const on = changes.enabled.newValue !== false;
     if (!on && app) {
       app.unmount();
       app = null;
     } else if (on && !app) {
-      const { theme: now = 'auto' } = await chrome.storage.local.get('theme');
-      app = await mount(now);
+      const { theme: now = 'auto', look: nowLook = 'desk' } = await chrome.storage.local.get(['theme', 'look']);
+      app = await mount(now, nowLook);
     }
   });
 }

@@ -16,10 +16,11 @@ While you are on threads.com, Desk Reader reads the posts, replies and notificat
 
 ## What it stores
 
-Two settings, kept in your browser's extension storage on your own device:
+Three settings, kept in your browser's extension storage on your own device:
 
 - whether the mail view is on or off
-- the theme (follow the system, light or dark)
+- the layout (desktop mail app or web mail)
+- the colors (follow the system, light or dark)
 
 Removing the extension deletes them.
 
@@ -35,7 +36,7 @@ Desk Reader makes no network requests of its own. Everything it shows comes from
 
 | Permission | Why |
 |---|---|
-| `storage` | Saves the two settings above on your device. |
+| `storage` | Saves the three settings above on your device. |
 | `https://www.threads.com/*` | Lets Desk Reader run on threads.com, and only there, to draw the mail view over the page. |
 
 ## Changes

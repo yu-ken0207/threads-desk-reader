@@ -96,13 +96,13 @@
     "message": "Loading video…"
   },
   "theme_auto": {
-    "message": "Appearance: system"
+    "message": "System"
   },
   "theme_light": {
-    "message": "Appearance: light"
+    "message": "Light"
   },
   "theme_dark": {
-    "message": "Appearance: dark"
+    "message": "Dark"
   },
   "menuFile": {
     "message": "File"
@@ -209,5 +209,26 @@
   "lang": {
     "message": "en",
     "description": "Which fake work mails the boss key shows: zh or en."
+  },
+  "webBrand": {
+    "message": "Mail"
+  },
+  "lookLabel": {
+    "message": "Layout"
+  },
+  "look_desk": {
+    "message": "Desktop mail app"
+  },
+  "look_web": {
+    "message": "Web mail"
+  },
+  "themeLabel": {
+    "message": "Colors"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "displayChoices": {
+    "message": "Display settings"
   }
 }

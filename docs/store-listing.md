@@ -34,6 +34,7 @@ Desk Reader 把 Threads 網頁版換成辦公郵件軟體的樣子：貼文變�
 • 直接在閱讀窗格按讚、回覆貼文或留言
 • 老闆鍵：按 Esc 下面的 ` 鍵，畫面馬上換成幾封無聊的公事信，影片也會停止；再按一次回到剛剛的地方
 • 清單裡的寄件者像人名、主旨只取第一句、不顯示表情符號
+• 兩種版面：郵件軟體或網頁信箱，挑跟你公司一樣的那種
 • 深色模式、只看未讀、鍵盤 ↑ ↓（或 j、k）換信
 • 分頁標題顯示「收件匣」和信封圖示
 • 繁體中文和英文介面
@@ -41,7 +42,7 @@ Desk Reader 把 Threads 網頁版換成辦公郵件軟體的樣子：貼文變�
 隱私
 • 不收集、不傳送任何資料，沒有伺服器、沒有廣告
 • 只讀 Threads 已經顯示在你畫面上的內容
-• 只存兩個設定在你的電腦上：開或關、外觀
+• 只存三個設定在你的電腦上：開或關、版面、顏色
 • 原始碼公開：https://github.com/yu-ken0207/threads-desk-reader
 
 注意
@@ -64,6 +65,7 @@ Features
 • Like posts and reply to posts or replies right from the reading pane
 • Boss key: press ` (the key under Esc) and the screen turns into a few dull work mails, videos stop; press it again to come back where you were
 • In the list, senders read like names, the subject is the first sentence, and emoji are left out
+• Two layouts, desktop mail app or web mail: pick the one your office uses
 • Dark mode, unread filter, ↑ ↓ (or j, k) to move between mails
 • The tab says "Inbox" and shows an envelope
 • English and Traditional Chinese
@@ -71,7 +73,7 @@ Features
 Privacy
 • Collects and sends nothing; no server, no ads
 • Reads only what Threads has already shown on your screen
-• Stores two settings on your device: on or off, and the theme
+• Stores three settings on your device: on or off, the layout and the colors
 • Open source: https://github.com/yu-ken0207/threads-desk-reader
 
 Good to know
@@ -96,7 +98,7 @@ Desk Reader is an independent project. It is not affiliated with, endorsed by or
 
 | Permission | Justification |
 |---|---|
-| `storage` | Saves two settings on the user's device: whether the mail view is on, and the theme (system, light or dark). Nothing else is stored. |
+| `storage` | Saves three settings on the user's device: whether the mail view is on, the layout (desktop mail app or web mail) and the colors (system, light or dark). Nothing else is stored. |
 | Host permission `https://www.threads.com/*` | The content script runs only on threads.com. It reads the posts Threads has already shown on the page and draws the mail view over it. Likes and replies are done by pressing Threads' own buttons on that page. |
 
 **Remote code**: No. All code is in the package; nothing is downloaded or evaluated at run time.
@@ -125,7 +127,7 @@ a working day.
 | Asset | Size | File |
 |---|---|---|
 | Store icon | 128 × 128 | `icons/icon128.png` |
-| Screenshots | 1280 × 800 | `docs/store/<lang>/1-inbox.png`, `2-boss-key.png`, `3-reply.png`, `4-attachment.png`, `5-dark.png` |
+| Screenshots | 1280 × 800 | `docs/store/<lang>/1-inbox.png`, `2-boss-key.png`, `3-reply.png`, `4-attachment.png`, `5-web-mail.png` |
 | Small promo tile (Chrome) | 440 × 280 | `docs/store/<lang>/promo-small.png` |
 | Store logo (Edge) | 300 × 300 | `docs/store/logo-300.png` |
 | Marquee promo tile (Chrome, optional) | 1400 × 560 | Not made |

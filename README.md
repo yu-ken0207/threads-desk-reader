@@ -6,7 +6,7 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 **English** | [繁體中文](README.zh-TW.md)
 
-![Desk Reader demo: opening mail, viewing a photo, liking, replying, playing a video, switching to dark mode](docs/en/demo.gif)
+![Desk Reader demo: opening mail, viewing a photo, liking, replying, playing a video, switching to dark mode and to the web mail layout](docs/en/demo.gif)
 
 ([Download the full-quality demo video, MP4](docs/en/demo.mp4). All accounts, posts, coffee and cats in the demo are made up.)
 
@@ -53,7 +53,8 @@ Threads still runs underneath. Desk Reader just puts it in a suit, scrolls the p
 | ![Video attachment](docs/en/video.png) | **Video attachments**<br>Videos are named video1.mp4 and play in a small window, muted to start (this matters). ✕ or Esc closes it instantly. One attachment at a time. |
 | ![Reply](docs/en/reply.png) | **Reply and like**<br>Reply at the top right answers the post; the small arrow beside each reply answers that reply. Typing looks exactly like answering email, so nobody will wonder. The flag is a like: click again to take it back. |
 | ![Boss key](docs/en/boss.png) | **Boss key**<br>Someone coming? Press <kbd>`</kbd>, the key under Esc, and the screen turns into a meeting notice from the Admin Office. Videos stop too. Press it again once they are gone and you are back where you were, half-written reply included. |
-| ![Dark mode](docs/en/dark.png) | **Dark mode**<br>Easy on the eyes when you're working late. Follows your computer's setting. The button at the top right switches between system, light and dark. |
+| ![Dark mode](docs/en/dark.png) | **Dark mode**<br>Easy on the eyes when you're working late. Follows your computer's setting. The settings button at the top right picks system, light or dark. |
+| ![Web mail layout](docs/en/web.png) | **Web mail layout**<br>Your office uses web mail? Switch the layout to "Web mail" with the settings button: one line per mail, and a mail opens full page, just like the screens around you. |
 
 Also: show only unread mail, move through the list with ↑ ↓ (or j, k), and the unread count in the tab title. In the list, senders read like names (`coffee.lab` becomes Coffee Lab), the subject is just the first sentence, and emoji are left out, so from across the room every row looks like work mail.
 
@@ -141,8 +142,10 @@ Open https://www.threads.com/ and sign in (if it's already open, press F5 to rel
 - To a reply: click the small arrow on the right of that reply.
 - Type in the box that opens and click **Send** to post it from your account, or **Discard** to drop it.
 
-**Dark mode**
-- Click the sun/moon button at the top right to switch between system, light and dark.
+**Layout and colors**
+- Click the settings button (the sun/moon icon) at the top right.
+- Under Layout, pick Desktop mail app or Web mail; under Colors, pick System, Light or Dark.
+- In the web mail layout a mail opens full page; click ← at the top left or press Esc to go back to the list.
 
 **Back to plain Threads for a moment**
 - Click the blue envelope button in the toolbar. The mail view goes away and the button shows "OFF". Click again to bring it back.
@@ -189,8 +192,8 @@ No. Only Chrome (and other Chromium browsers) on a computer. Phones are easy eno
 
 - Desk Reader reads only what Threads has already put on your screen.
 - It connects to no website of its own and collects or sends nothing. What you read stays between you (and Threads).
-- It stores two settings in your Chrome: whether the mail view is on, and the theme.
-- Permissions: `storage` for those two settings, and `https://www.threads.com/*` to draw the mail view on Threads.
+- It stores three settings in your Chrome: whether the mail view is on, the layout and the colors.
+- Permissions: `storage` for those three settings, and `https://www.threads.com/*` to draw the mail view on Threads.
 - The full [privacy policy](PRIVACY.md) has the details.
 
 ## Disclaimer

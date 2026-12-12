@@ -108,9 +108,18 @@ await click(page.locator('.folder', { hasText: t('folder_following') }).last(), 
 await click(page.locator('.folder', { hasText: t('folder_inbox') }).last(), 800);
 await click(page.locator('.tab', { hasText: t('filter_unread') }), 1300);
 await click(page.locator('.tab', { hasText: t('filter_all') }), 700);
-await click(page.locator('.theme'), 700);
+await click(page.locator('.theme'), 500);
+await click(page.locator('.opt', { hasText: t('theme_dark') }), 700);
 await click(row('Cat Daily'), 1800);
 await shot('dark');
+// The web mail look, in light colours: the open mail fills the page, Esc goes back to the list.
+await click(page.locator('.theme'), 500);
+await click(page.locator('.opt', { hasText: t('theme_light') }), 700);
+await click(page.locator('.theme'), 500);
+await click(page.locator('.opt', { hasText: t('look_web') }), 1600);
+await page.keyboard.press('Escape');
+await wait(1200);
+await shot('web');
 await wait(600);
 
 clearInterval(ticker);
@@ -134,7 +143,7 @@ ffmpeg('-f', 'concat', '-safe', '0', '-i', path.join(out, 'frames.txt'), '-vf', 
   '-c:v', 'libx264', '-crf', '22', '-preset', 'slow', '-movflags', '+faststart', '-an', mp4);
 ffmpeg('-i', mp4, '-vf', 'fps=10,scale=900:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=220:stats_mode=diff[p];'
   + '[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle', path.join(docs, 'demo.gif'));
-for (const name of ['overview', 'photo', 'reply', 'video', 'boss', 'dark']) {
+for (const name of ['overview', 'photo', 'reply', 'video', 'boss', 'dark', 'web']) {
   ffmpeg('-i', path.join(out, `${name}.png`), '-map_metadata', '-1', path.join(docs, `${name}.png`));
 }
 console.log(`${lang}: ${frames.length} frames, ${(frames[frames.length - 1].ts - frames[0].ts).toFixed(1)} s, saved to ${path.relative(root, docs)}`);

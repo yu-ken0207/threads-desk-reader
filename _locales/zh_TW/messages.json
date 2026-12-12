@@ -96,13 +96,13 @@
     "message": "正在載入影片…"
   },
   "theme_auto": {
-    "message": "外觀：跟隨系統"
+    "message": "跟隨系統"
   },
   "theme_light": {
-    "message": "外觀：淺色"
+    "message": "淺色"
   },
   "theme_dark": {
-    "message": "外觀：深色"
+    "message": "深色"
   },
   "menuFile": {
     "message": "檔案"
@@ -209,5 +209,26 @@
   "lang": {
     "message": "zh",
     "description": "Which fake work mails the boss key shows: zh or en."
+  },
+  "webBrand": {
+    "message": "信箱"
+  },
+  "lookLabel": {
+    "message": "版面"
+  },
+  "look_desk": {
+    "message": "郵件軟體"
+  },
+  "look_web": {
+    "message": "網頁信箱"
+  },
+  "themeLabel": {
+    "message": "顏色"
+  },
+  "back": {
+    "message": "返回"
+  },
+  "displayChoices": {
+    "message": "顯示設定"
   }
 }

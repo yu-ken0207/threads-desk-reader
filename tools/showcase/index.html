@@ -8,7 +8,8 @@
 <video id="clip" src="media/beach.mp4" muted loop playsinline preload="auto" style="position:fixed;left:-9999px;width:16px;height:9px"></video>
 <script type="module">
 // Demo of Desk Reader with made-up mail: the extension's own view and video viewer, driven by a small
-// stand-in for the controller (no Threads page behind it). ?lang=en|zh, ?at=HH:MM, #dark for the dark theme.
+// stand-in for the controller (no Threads page behind it). ?lang=en|zh, ?at=HH:MM, #dark for the dark theme,
+// #web for the web mail look (both: #dark-web).
 const q = new URLSearchParams(location.search);
 const lang = q.get('lang') === 'en' ? 'en' : 'zh';
 const locale = lang === 'en' ? 'en-US' : 'zh-TW';
@@ -22,6 +23,7 @@ const { bossMails } = await import('../../src/content/boss.js');
 const host = document.createElement('div');
 host.style.cssText = 'position:fixed;inset:0;z-index:10';
 host.dataset.theme = location.hash.includes('dark') ? 'dark' : 'light';
+host.dataset.look = location.hash.includes('web') ? 'web' : 'desk';
 document.body.append(host);
 const root = host.attachShadow({ mode: 'open' });
 const css = document.createElement('link');
@@ -104,9 +106,9 @@ function render() {
     const unread = list.filter(m => m.unread).length;
     document.title = unread ? t('tabTitleUnread', String(unread)) : t('tabTitle');
     view.render({
-      boss: true, theme: host.dataset.theme, locale, filter: 'all', folder: 'inbox',
+      boss: true, theme: host.dataset.theme, look: host.dataset.look, locale, filter: 'all', folder: 'inbox',
       folders: ['inbox', 'following', 'activity', 'sent'].map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
-      mails: list, selectedId: boss.id, reading: { mail: list.find(m => m.id === boss.id), thread: null, open: null, compose: null },
+      mails: list, selectedId: boss.id, reading: boss.id ? { mail: list.find(m => m.id === boss.id), thread: null, open: null, compose: null } : null,
       unread, skipped: 0, failed: false, scrollToSelected: false,
     });
     return;
@@ -115,7 +117,7 @@ function render() {
   const unread = data.inbox.filter(m => !m.read).length;
   document.title = unread ? t('tabTitleUnread', String(unread)) : t('tabTitle');
   view.render({
-    theme: host.dataset.theme, locale, filter: state.filter, folder: state.folder,
+    theme: host.dataset.theme, look: host.dataset.look, locale, filter: state.filter, folder: state.folder,
     folders: ['inbox', 'following', 'activity', 'sent'].map(id => ({ id, label: t(`folder_${id}`), unread: id === 'inbox' ? unread : 0 })),
     mails: shown().map(m => ({ ...m, unread: !m.read })),
     selectedId: state.selectedId,
@@ -174,7 +176,9 @@ const view = createView(root, {
   },
   onOpenOriginal() {},
   onCloseViewer() { closeAttachment(); render(); },
-  onTheme() { host.dataset.theme = { auto: 'light', light: 'dark', dark: 'auto' }[host.dataset.theme] || 'light'; render(); },
+  onTheme(v) { host.dataset.theme = v; render(); },
+  onLook(v) { host.dataset.look = v; render(); },
+  onBack() { back(); },
   onFilter(f) { state.filter = f; render(); },
   onFlag() { const m = selected(); if (m) { m.liked = !m.liked; render(); } },
   onReplyStart(to, handle) { state.compose = { to, handle, text: '', status: 'editing', error: null }; render(); },
@@ -197,8 +201,14 @@ const view = createView(root, {
 });
 const viewer = createVideoViewer({ win: window, host, frame: view.frame });
 
+function back() {
+  if (boss.on) { boss.id = null; render(); return; }
+  state.selectedId = null; state.thread = null; state.compose = null; closeAttachment(); render();
+}
+
 addEventListener('keydown', e => {
   if (e.composedPath()[0]?.tagName === 'TEXTAREA') return;
+  if (e.key === 'Escape' && host.dataset.look === 'web' && !state.open && (boss.on ? boss.id : state.selectedId)) { back(); return; }
   if (e.code === 'Backquote') {
     e.preventDefault();
     boss.on = !boss.on;
