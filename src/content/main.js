@@ -113,14 +113,19 @@ function createController(root, host, onDead) {
     render();
   }
 
-  // Web mail: from an open mail back to the list it came from.
-  function back() {
+  // Web mail: from an open mail back to the list it came from. A reply half written is only dropped
+  // once the view has asked (force).
+  function back(force = false) {
     if (state.boss) {
       state.bossId = null;
       render();
       return;
     }
     if (sending() || !state.selectedId) return;
+    if (!force && state.compose && state.compose.status === 'editing' && (state.compose.text || '').trim()) {
+      view.askDiscard();
+      return;
+    }
     toFolder(state.folder);
   }
 

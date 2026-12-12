@@ -230,5 +230,17 @@
   },
   "displayChoices": {
     "message": "Display settings"
+  },
+  "notYetSearch": {
+    "message": "Search is not available in this version"
+  },
+  "notYetCompose": {
+    "message": "Writing new mail is not available in this version"
+  },
+  "discardAsk": {
+    "message": "Discard this reply?"
+  },
+  "keepWriting": {
+    "message": "Keep writing"
   }
 }

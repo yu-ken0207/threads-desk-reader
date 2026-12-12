@@ -73,11 +73,21 @@ export function createView(root, {
   // The menu words, the left rail and most action buttons are there for the look only; reply and the
   // flag (Threads' like) work.
   const listSection = h('section', { class: 'list' }, listTabs, rows);
+  // Search and new mail are not there yet: a click says so, instead of doing nothing.
+  const toast = h('div', { class: 'toast', hidden: true, role: 'status' });
+  let toastTimer = null;
+  const notYet = key => {
+    toast.textContent = t(key);
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+  };
+  const searchBox = h('input', { placeholder: t('search'), readonly: true, onfocus: e => { e.target.blur(); notYet('notYetSearch'); } });
   const app = h('div', { class: 'app' },
     h('header', { class: 'top' },
       h('span', { class: 'brand' }, icon('mail', 'icon brand-icon'), h('span', { class: 'brand-name' }, t('webBrand'))),
       deco('sync'), deco('undo'),
-      h('label', { class: 'search' }, icon('search'), h('input', { placeholder: t('search'), disabled: true })),
+      h('label', { class: 'search' }, icon('search'), searchBox),
       h('span', { class: 'settings-wrap' }, themeBtn, settings)),
     h('div', { class: 'menu' }, ['menuFile', 'menuHome', 'menuSendReceive', 'menuFolder', 'menuView', 'menuHelp'].map(k => h('span', {}, t(k)))),
     h('div', { class: 'main' },
@@ -87,7 +97,7 @@ export function createView(root, {
       reader),
     h('footer', { class: 'status' }, statusLeft,
       h('span', { class: 'status-right' }, h('span', {}, t('statusSynced')), h('span', {}, t('statusConnected')), h('span', {}, '100%'))));
-  root.append(app);
+  root.append(app, toast);
   // A click anywhere else closes the display choices.
   root.addEventListener('click', e => {
     if (!settings.hidden && !e.composedPath().some(n => n === settings || n === themeBtn)) settings.hidden = true;
@@ -137,6 +147,11 @@ export function createView(root, {
     if (rows.scrollHeight - rows.scrollTop - rows.clientHeight < NEAR_BOTTOM) onNearBottom();
   }, { passive: true });
 
+  // Going back with a reply half written asks first (inside the view: a browser dialog would name the site).
+  const discardAsk = h('span', { class: 'discard-ask', hidden: true },
+    h('span', {}, t('discardAsk')),
+    h('button', { class: 'c-cancel', onclick: () => { discardAsk.hidden = true; onBack(true); } }, t('discard')),
+    h('button', { class: 'c-send keep', onclick: () => { discardAsk.hidden = true; if (composeText) composeText.focus(); } }, t('keepWriting')));
   let readerKey = null;
   let readerMail = null;
 
@@ -145,17 +160,17 @@ export function createView(root, {
       h('span', { class: 'folder-name' }, f.label), f.unread ? h('span', { class: 'count' }, f.unread) : null);
   }
 
+  const composeButton = () => h('button', { class: 'compose', onclick: () => notYet('notYetCompose') }, icon('compose'), t('toolNew'));
+
   // Favourites (inbox, sent) above the whole mailbox, as desktop mail apps do; web mail lists them once.
   function drawFolders(model) {
     const byId = id => model.folders.find(f => f.id === id);
     if (model.look === 'web') {
-      folders.replaceChildren(
-        h('button', { class: 'compose', disabled: true }, icon('compose'), t('toolNew')),
-        ...model.folders.map(f => folderButton(f, model)));
+      folders.replaceChildren(composeButton(), ...model.folders.map(f => folderButton(f, model)));
       return;
     }
     folders.replaceChildren(
-      h('button', { class: 'compose', disabled: true }, icon('compose'), t('toolNew')),
+      composeButton(),
       h('div', { class: 'group' }, icon('chevron', 'icon caret'), t('favourites')),
       folderButton(byId('inbox'), model), folderButton(byId('sent'), model),
       h('div', { class: 'group' }, icon('chevron', 'icon caret'), t('mailbox')),
@@ -286,7 +301,7 @@ export function createView(root, {
     const typing = composeText && root.activeElement === composeText;
     const caret = typing ? [composeText.selectionStart, composeText.selectionEnd] : null;
     reader.replaceChildren(...[
-      model.look === 'web' ? h('div', { class: 'r-bar' }, h('button', { class: 'back', title: t('back'), onclick: onBack }, icon('back'))) : null,
+      model.look === 'web' ? h('div', { class: 'r-bar' }, h('button', { class: 'back', title: t('back'), onclick: () => onBack(false) }, icon('back')), discardAsk) : null,
       h('h1', { class: 'r-subject' }, m.subject || t('noSubject')),
       h('div', { class: 'r-meta' },
         h('span', { class: 'avatar' }, (m.handle || m.from).slice(0, 2).toUpperCase()),
@@ -309,7 +324,10 @@ export function createView(root, {
       composeText.focus();
       composeText.setSelectionRange(...caret);
     }
-    if (m.id !== readerMail) reader.scrollTop = 0;
+    if (m.id !== readerMail) {
+      reader.scrollTop = 0;
+      discardAsk.hidden = true;
+    }
     readerMail = m.id;
   }
 
@@ -347,6 +365,9 @@ export function createView(root, {
       bossShown = boss;
     },
     frame,
+    askDiscard() {
+      discardAsk.hidden = false;
+    },
     nearEnd() {
       // A hidden list (web mail with a mail open) is not at its end.
       if (rows.getClientRects().length === 0) return false;

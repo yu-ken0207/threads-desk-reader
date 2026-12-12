@@ -95,3 +95,37 @@ describe('display choices', () => {
     expect(picked).toEqual([['look', 'desk'], ['theme', 'light']]);
   });
 });
+
+describe('not there yet', () => {
+  it('search and new mail say so when used, in both looks', () => {
+    for (const look of ['desk', 'web']) {
+      const root = document.createElement('div');
+      createView(root, handlers).render({ ...model(mail()), look });
+      expect(root.querySelector('.toast').hidden).toBe(true);
+      root.querySelector('.compose').click();
+      expect(root.querySelector('.toast').hidden).toBe(false);
+      expect(root.querySelector('.toast').textContent).toBe('notYetCompose');
+      root.querySelector('.search input').dispatchEvent(new document.defaultView.FocusEvent('focus'));
+      expect(root.querySelector('.toast').textContent).toBe('notYetSearch');
+    }
+  });
+});
+
+describe('going back with a reply half written', () => {
+  it('asks first, and only "discard" goes back', () => {
+    const root = document.createElement('div');
+    const backs = [];
+    const view = createView(root, { ...handlers, onBack: f => backs.push(f) });
+    view.render({ ...model(mail()), look: 'web' });
+    root.querySelector('.back').click();
+    expect(backs).toEqual([false]);
+    view.askDiscard();
+    const ask = root.querySelector('.discard-ask');
+    expect(ask.hidden).toBe(false);
+    ask.querySelector('.keep').click();
+    expect(ask.hidden).toBe(true);
+    view.askDiscard();
+    ask.querySelector('.c-cancel').click();
+    expect(backs).toEqual([false, true]);
+  });
+});

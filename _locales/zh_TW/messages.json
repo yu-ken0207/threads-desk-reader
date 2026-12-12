@@ -230,5 +230,17 @@
   },
   "displayChoices": {
     "message": "顯示設定"
+  },
+  "notYetSearch": {
+    "message": "這個版本還不能搜尋"
+  },
+  "notYetCompose": {
+    "message": "這個版本還不能寫新信"
+  },
+  "discardAsk": {
+    "message": "要捨棄這則回覆嗎？"
+  },
+  "keepWriting": {
+    "message": "繼續寫"
   }
 }

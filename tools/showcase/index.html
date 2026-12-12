@@ -178,7 +178,7 @@ const view = createView(root, {
   onCloseViewer() { closeAttachment(); render(); },
   onTheme(v) { host.dataset.theme = v; render(); },
   onLook(v) { host.dataset.look = v; render(); },
-  onBack() { back(); },
+  onBack(force) { back(force); },
   onFilter(f) { state.filter = f; render(); },
   onFlag() { const m = selected(); if (m) { m.liked = !m.liked; render(); } },
   onReplyStart(to, handle) { state.compose = { to, handle, text: '', status: 'editing', error: null }; render(); },
@@ -201,8 +201,9 @@ const view = createView(root, {
 });
 const viewer = createVideoViewer({ win: window, host, frame: view.frame });
 
-function back() {
+function back(force = false) {
   if (boss.on) { boss.id = null; render(); return; }
+  if (!force && state.compose && state.compose.status === 'editing' && state.compose.text.trim()) { view.askDiscard(); return; }
   state.selectedId = null; state.thread = null; state.compose = null; closeAttachment(); render();
 }
 
