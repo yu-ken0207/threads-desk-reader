@@ -6,9 +6,9 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 **English** | [繁體中文](README.zh-TW.md)
 
-![One click on the toolbar button and the posts in the feed shrink, one by one, into a mail list; a mail is opened, and one more click brings the feed back](docs/en/intro.gif)
+![Scrolling a social feed on a laptop; one click on the toolbar button and the posts shrink into a mail list; a colleague walks past the desk and the screen just looks like work](docs/en/ad.gif)
 
-([Full-quality MP4](docs/en/intro.mp4), [vertical short video, MP4](docs/en/intro-vertical.mp4). The site, accounts, posts, coffee and cats in the video are made up.)
+([Full 30-second video with sound, MP4](docs/en/ad-30s.mp4): it goes on to replying, playing a video and a narrower window. [15-second vertical video, MP4](docs/en/ad-15s.mp4). The site, accounts, posts, coffee, cats and colleague in the video are made up.)
 
 ### 👉 [Download it free](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip), then follow [8 simple steps](#install-step-by-step). About 3 minutes.
 

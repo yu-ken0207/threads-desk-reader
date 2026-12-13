@@ -1,6 +1,8 @@
 # Showcase: the demo video and screenshots
 
-These scripts make every picture in the main README, so they can be redone whenever the look changes.
+These scripts make the pictures in the main README, so they can be redone whenever the look changes.
+The promo video at the top (`docs/<lang>/ad.gif`, `ad-30s.mp4`, `ad-15s.mp4`) is made separately, with a
+3D-rendered colleague and music; it runs `index.html?intro` (the made-up feed and toolbar) inside it.
 Nothing here touches Threads: the demo page (`index.html`) runs the extension's real mail view on
 made-up posts, and the photos and video in `media/` are generated images.
 
@@ -18,8 +20,6 @@ made-up posts, and the photos and video in `media/` are generated images.
 ```
 npm run media:demo -- zh
 npm run media:demo -- en
-npm run media:intro -- zh
-npm run media:intro -- en
 npm run media:install -- zh
 npm run media:install -- en
 npm run media:store -- zh
@@ -27,11 +27,7 @@ npm run media:store -- en
 ```
 
 `media:demo` clicks through the demo page and writes `docs/<lang>/demo.mp4`, `demo.gif` and the feature
-screenshots (`overview`, `photo`, `reply`, `video`, `boss`, `dark`, `web`). `media:intro` records the way in on a made-up social feed under a stand-in browser toolbar (the
-toolbar button, the posts shrinking into mail, one mail opened, back to the feed) and writes
-`docs/<lang>/intro.mp4`, `intro.gif` and `intro-vertical.mp4` (1080 × 1920, a line of text above and
-below). The page's animations run slower while they play and are sped up again in the video, so the
-move gets enough frames. `media:install` opens `chrome://extensions`
+screenshots (`overview`, `photo`, `reply`, `video`, `boss`, `dark`, `web`). `media:install` opens `chrome://extensions`
 and writes `install-devmode.png`, `install-load.png` and `install-done.png` with the button to press
 outlined and numbered. `media:store` writes the store images to `docs/store/` (five 1280 × 800
 screenshots and a 440 × 280 promo tile per language, and a 300 × 300 logo); see
