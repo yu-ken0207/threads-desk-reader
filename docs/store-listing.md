@@ -31,6 +31,8 @@ Desk Reader 把 Threads 網頁版換成辦公郵件軟體的樣子：貼文變�
 功能
 • 收件匣、追蹤中、通知、寄件備份四個資料夾，照時間排成郵件清單
 • 照片、影片收成附件（image1.jpg、video1.mp4），點了才打開
+• 按工具列按鈕開啟時，畫面上的貼文會縮成一封封郵件，排進收件匣
+• 視窗拉窄也能用：放不下時左邊的資料夾欄會收起來
 • 直接在閱讀窗格按讚、回覆貼文或留言
 • 老闆鍵：按 Esc 下面的 ` 鍵，畫面馬上換成幾封無聊的公事信，影片也會停止；再按一次回到剛剛的地方
 • 清單裡的寄件者像人名、主旨只取第一句、不顯示表情符號
@@ -62,6 +64,8 @@ Desk Reader shows the Threads website as an office mail app: posts become mail, 
 Features
 • Inbox, Following, Notifications and Sent folders, sorted by time like mail
 • Photos and videos as attachments (image1.jpg, video1.mp4) that open only when you click them
+• Turn it on from the toolbar and the posts on screen shrink into mail and file into the inbox
+• Works in a narrow window: the folder bar folds away when there is no room
 • Like posts and reply to posts or replies right from the reading pane
 • Boss key: press ` (the key under Esc) and the screen turns into a few dull work mails, videos stop; press it again to come back where you were
 • In the list, senders read like names, the subject is the first sentence, and emoji are left out
@@ -112,7 +116,19 @@ creditworthiness or lending).
 
 ## Edge Add-ons
 
-- Same name, summary, description, category and privacy policy URL as above.
+- Publisher display name: yu-ken0207. No registration fee; a Microsoft account is enough.
+- Same name, summary, description, category and privacy policy URL as above. The summary comes
+  from the manifest; the description must be 250 to 10,000 characters (both are within that).
+- Availability: Public, all markets.
+- Properties: category Social; website https://github.com/yu-ken0207/threads-desk-reader; support
+  contact https://github.com/yu-ken0207/threads-desk-reader/issues; mature content off.
+- Privacy page: same answers as the Chrome "Privacy" tab above (single purpose, permissions, no
+  remote code, no data collected, privacy policy URL).
+- Store listing images, per language: logo `docs/store/logo-300.png`, the five screenshots (Edge
+  takes up to 6, at 1280 × 800), and `promo-small.png` as the small promotional tile.
+- Search terms (max 7 terms, 21 words, 30 characters each):
+  - Chinese: Threads、郵件、收件匣、上班、偽裝、閱讀器、脆
+  - English: Threads, email, inbox, office, work, reader, disguise
 - "Does your extension access, collect or transmit personal information?" No: it reads page content
   only inside the browser and transmits nothing.
 - Notes for certification: "Works on threads.com only. A test account is not required to see the mail
