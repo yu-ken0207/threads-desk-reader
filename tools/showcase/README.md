@@ -1,7 +1,7 @@
 # Showcase: the demo video and screenshots
 
 These scripts make the pictures in the main README, so they can be redone whenever the look changes.
-The promo video at the top (`docs/<lang>/ad.gif`, `ad-30s.mp4`, `ad-15s.mp4`) is made separately, with a
+The promo video at the top (`docs/<lang>/ad.gif`, and the 30-second and 15-second videos attached to Release v0.7.3) is made separately, with a
 3D-rendered colleague and music; it runs `index.html?intro` (the made-up feed and toolbar) inside it.
 Nothing here touches Threads: the demo page (`index.html`) runs the extension's real mail view on
 made-up posts, and the photos and video in `media/` are generated images.

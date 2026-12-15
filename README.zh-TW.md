@@ -18,7 +18,7 @@
 
 ![在筆電上滑社群動態，按一下工具列的按鈕，貼文縮成郵件清單；同事從桌邊走過，螢幕看起來就像在上班](docs/zh/ad.gif)
 
-（[完整 30 秒影片（有聲音）MP4](docs/zh/ad-30s.mp4)：後面還有回覆、看影片和窄視窗。[15 秒直式影片 MP4](docs/zh/ad-15s.mp4)。影片裡的網站、帳號、貼文、咖啡、貓和同事都是虛構的。）
+（[完整 30 秒影片（有聲音）MP4](https://github.com/yu-ken0207/threads-desk-reader/releases/download/v0.7.3/desk-reader-video-30s-zh.mp4)：後面還有回覆、看影片和窄視窗。[15 秒直式影片 MP4](https://github.com/yu-ken0207/threads-desk-reader/releases/download/v0.7.3/desk-reader-video-15s-vertical-zh.mp4)。影片裡的網站、帳號、貼文、咖啡、貓和同事都是虛構的。）
 
 - [這是什麼](#這是什麼)
 - [功能一覽](#功能一覽)

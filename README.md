@@ -18,7 +18,7 @@ Stuck? The [install guide with pictures](#install-step-by-step) goes through it 
 
 ![Scrolling a social feed on a laptop; one click on the toolbar button and the posts shrink into a mail list; a colleague walks past the desk and the screen just looks like work](docs/en/ad.gif)
 
-([Full 30-second video with sound, MP4](docs/en/ad-30s.mp4): it goes on to replying, playing a video and a narrower window. [15-second vertical video, MP4](docs/en/ad-15s.mp4). The site, accounts, posts, coffee, cats and colleague in the video are made up.)
+([Full 30-second video with sound, MP4](https://github.com/yu-ken0207/threads-desk-reader/releases/download/v0.7.3/desk-reader-video-30s-en.mp4): it goes on to replying, playing a video and a narrower window. [15-second vertical video, MP4](https://github.com/yu-ken0207/threads-desk-reader/releases/download/v0.7.3/desk-reader-video-15s-vertical-en.mp4). The site, accounts, posts, coffee, cats and colleague in the video are made up.)
 
 - [What it is](#what-it-is)
 - [Features](#features)
