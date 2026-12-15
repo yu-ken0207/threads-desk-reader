@@ -9,7 +9,7 @@
 ### 3 步裝好（電腦版 Chrome 或 Edge，免費）
 
 1. 下載 **[threads-desk-reader.zip](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)**，解壓縮，把資料夾放在不會刪掉的地方（例如「文件」）。
-2. 網址列輸入 `chrome://extensions`（Edge 是 `edge://extensions`），打開「**開發人員模式**」，按「**載入未封裝項目**」，選剛剛的資料夾。
+2. 網址列輸入 `chrome://extensions`，打開右上角的「**開發人員模式**」，按「**載入未封裝項目**」，選剛剛的資料夾。Edge 是輸入 `edge://extensions`，打開左下角的「**開發人員模式**」，再按「**載入解壓縮**」。
 3. 打開 [threads.com](https://www.threads.com/)，看到收件匣就成功了。
 
 卡住了？看[有截圖的安裝教學](#安裝教學一步一步)。不用會寫程式，也不用註冊 GitHub。

@@ -9,7 +9,7 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 ### Install in 3 steps (Chrome or Edge on a computer, free)
 
 1. Download **[threads-desk-reader.zip](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)**, unzip it and keep the folder somewhere you won't delete it (Documents, for example).
-2. Type `chrome://extensions` in the address bar (`edge://extensions` in Edge), turn on **Developer mode**, click **Load unpacked** and pick that folder.
+2. Type `chrome://extensions` in the address bar, turn on **Developer mode** at the top right, click **Load unpacked** and pick that folder. In Edge, type `edge://extensions`; **Developer mode** is at the bottom left.
 3. Open [threads.com](https://www.threads.com/). See an inbox? You're done.
 
 Stuck? The [install guide with pictures](#install-step-by-step) goes through it slowly. No coding, and no GitHub account needed.
