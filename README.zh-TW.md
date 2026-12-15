@@ -6,15 +6,19 @@
 
 [English](README.md) | **繁體中文**
 
+### 3 步裝好（電腦版 Chrome 或 Edge，免費）
+
+1. 下載 **[threads-desk-reader.zip](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)**，解壓縮，把資料夾放在不會刪掉的地方（例如「文件」）。
+2. 網址列輸入 `chrome://extensions`（Edge 是 `edge://extensions`），打開「**開發人員模式**」，按「**載入未封裝項目**」，選剛剛的資料夾。
+3. 打開 [threads.com](https://www.threads.com/)，看到收件匣就成功了。
+
+卡住了？看[有截圖的安裝教學](#安裝教學一步一步)。不用會寫程式，也不用註冊 GitHub。
+
+📱 用手機看這一頁？手機不能裝，先把這頁連結傳給自己，回到電腦再裝。
+
 ![在筆電上滑社群動態，按一下工具列的按鈕，貼文縮成郵件清單；同事從桌邊走過，螢幕看起來就像在上班](docs/zh/ad.gif)
 
 （[完整 30 秒影片（有聲音）MP4](docs/zh/ad-30s.mp4)：後面還有回覆、看影片和窄視窗。[15 秒直式影片 MP4](docs/zh/ad-15s.mp4)。影片裡的網站、帳號、貼文、咖啡、貓和同事都是虛構的。）
-
-### 👉 [免費下載](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)，照著 [8 個步驟](#安裝教學一步一步)裝好，大約 3 分鐘
-
-💻 要在**電腦**上裝（Chrome、Edge 都可以），手機不行。
-
-第一次來 GitHub 嗎？別擔心，這一頁就是說明書，往下捲就對了。不用會寫程式，也不用註冊 GitHub。
 
 - [這是什麼](#這是什麼)
 - [功能一覽](#功能一覽)

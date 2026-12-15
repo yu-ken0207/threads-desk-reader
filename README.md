@@ -6,15 +6,19 @@ Turn the Threads website into a mail app: read, like and reply, all from an inbo
 
 **English** | [繁體中文](README.zh-TW.md)
 
+### Install in 3 steps (Chrome or Edge on a computer, free)
+
+1. Download **[threads-desk-reader.zip](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip)**, unzip it and keep the folder somewhere you won't delete it (Documents, for example).
+2. Type `chrome://extensions` in the address bar (`edge://extensions` in Edge), turn on **Developer mode**, click **Load unpacked** and pick that folder.
+3. Open [threads.com](https://www.threads.com/). See an inbox? You're done.
+
+Stuck? The [install guide with pictures](#install-step-by-step) goes through it slowly. No coding, and no GitHub account needed.
+
+📱 Reading this on your phone? It installs on a computer only: send yourself this link and open it there.
+
 ![Scrolling a social feed on a laptop; one click on the toolbar button and the posts shrink into a mail list; a colleague walks past the desk and the screen just looks like work](docs/en/ad.gif)
 
 ([Full 30-second video with sound, MP4](docs/en/ad-30s.mp4): it goes on to replying, playing a video and a narrower window. [15-second vertical video, MP4](docs/en/ad-15s.mp4). The site, accounts, posts, coffee, cats and colleague in the video are made up.)
-
-### 👉 [Download it free](https://github.com/yu-ken0207/threads-desk-reader/releases/latest/download/threads-desk-reader.zip), then follow [8 simple steps](#install-step-by-step). About 3 minutes.
-
-💻 Install it on a **computer** (Chrome or Edge). Phones aren't supported.
-
-New to GitHub? No worries: this page is the manual, just keep scrolling. No coding, and no GitHub account needed.
 
 - [What it is](#what-it-is)
 - [Features](#features)
